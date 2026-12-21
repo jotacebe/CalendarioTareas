@@ -1,0 +1,401 @@
+/* ═══════════════════════════════════════════════════════════════
+   BARRA DE PROGRESO GENERAL (dentro del modal)
+   ═══════════════════════════════════════════════════════════════ */
+
+.modal-general-progress {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+
+.mgp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.mgp-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.mgp-percent {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--success);
+    letter-spacing: -0.5px;
+}
+
+.mgp-bar {
+    height: 14px;
+    background: var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.mgp-bar-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 7px;
+    transition: width 0.5s ease;
+}
+
+.mgp-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SEPARADOR ENTRE PROGRESO GENERAL Y LISTA DE TAREAS
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-separator {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODAL PROGRESO - ACORDEÓN
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-item {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--primary);
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.progress-item:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.progress-item.task-hoverable:not(.expanded):hover {
+    border-color: var(--task-color);
+    border-left-color: var(--task-color);
+    background: var(--task-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.progress-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    cursor: pointer;
+    gap: 12px;
+    transition: background 0.2s;
+}
+
+.progress-item-header:hover {
+    background: var(--bg);
+}
+
+.progress-item-header-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.progress-item-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.progress-task-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.progress-item-stats-quick {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.progress-item-stats-quick .progress-percent {
+    color: var(--primary);
+    font-weight: 700;
+    margin-left: 6px;
+}
+
+.progress-mini-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-mini-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.progress-item-arrow {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-size: 12px;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.progress-item.expanded .progress-item-arrow {
+    transform: rotate(180deg);
+    color: var(--primary);
+}
+
+.progress-item-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.progress-item.expanded .progress-item-content {
+    max-height: 2000px;
+}
+
+.progress-item-content-inner {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+}
+
+.progress-description {
+    background: var(--bg);
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.progress-description-label {
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.progress-bar-container {
+    background: var(--border);
+    border-radius: 7px;
+    height: 14px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 12px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INFO REORGANIZADA (cuadros individuales)
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.progress-info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    gap: 4px;
+}
+
+.progress-info-card-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.progress-info-card-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.progress-info-card-value.neutral { color: var(--text); }
+.progress-info-card-value.completed { color: var(--success); }
+.progress-info-card-value.pending { color: var(--warning); }
+.progress-info-card-value.expired { color: var(--danger); }
+
+/* ═══════════════════════════════════════════════════════════════
+   LISTADO DE DÍAS ASIGNADOS (comprimible)
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-days-section {
+    margin-top: 12px;
+}
+
+.progress-days-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 0;
+    user-select: none;
+}
+
+.progress-days-header:hover {
+    opacity: 0.8;
+}
+
+.progress-days-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.progress-days-toggle {
+    font-size: 11px;
+    color: var(--text-light);
+    transition: transform 0.25s ease;
+}
+
+.progress-days-section.collapsed .progress-days-toggle {
+    transform: rotate(-90deg);
+}
+
+.progress-days-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 280px;
+    overflow-y: auto;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+.progress-days-section.collapsed .progress-days-list {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.progress-day-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.progress-day-stripe {
+    width: 4px;
+    height: 30px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.progress-day-stripe.completed { background: var(--success); }
+.progress-day-stripe.pending { background: var(--warning); }
+.progress-day-stripe.expired { background: var(--danger); }
+
+.progress-day-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    flex: 1;
+    min-width: 0;
+}
+
+.progress-day-date {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.progress-day-weekday {
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.progress-day-status {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.progress-day-status.completed { color: var(--success); }
+.progress-day-status.pending { color: var(--warning); }
+.progress-day-status.expired { color: var(--danger); }
+
+.progress-no-days {
+    text-align: center;
+    color: var(--text-light);
+    padding: 16px;
+    font-style: italic;
+    font-size: 12px;
+}
+
+.progress-no-tasks {
+    text-align: center;
+    color: var(--text-light);
+    padding: 40px 20px;
+    font-style: italic;
+}

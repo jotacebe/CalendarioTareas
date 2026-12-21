@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Anual de Tareas</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/calendar.css">
+    <link rel="stylesheet" href="styles/modals.css">
+    <link rel="stylesheet" href="styles/modals-day.css">
+    <link rel="stylesheet" href="styles/modals-progress.css">
+</head>
+<body>
+    <div class="app-layout">
+        <header>
+            <div class="header-left">
+                <button id="sidebarToggleBtn" class="btn-icon" title="Mostrar/Ocultar panel de tareas">
+                    ☰
+                </button>
+                <h1>📅 Calendario</h1>
+            </div>
+            <div class="header-center">
+                <div class="year-selector">
+                    <button id="prevYear" class="btn-icon year-btn" aria-label="Año anterior">‹</button>
+                    <span id="currentYear" class="year-display">2026</span>
+                    <button id="nextYear" class="btn-icon year-btn" aria-label="Año siguiente">›</button>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="menu-container" id="mainMenu">
+                    <button id="menuToggleBtn" class="btn btn-secondary" title="Menú">
+                        ☰ Menú
+                    </button>
+                    <div class="menu-dropdown" id="menuDropdown">
+                        <button class="menu-item" data-action="allprogress">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-text">Progreso general</span>
+                        </button>
+                        <button class="menu-item" data-action="holiday">
+                            <span class="menu-icon">🎉</span>
+                            <span class="menu-text">Festivos</span>
+                        </button>
+                        <button class="menu-item" data-action="export">
+                            <span class="menu-icon">📷</span>
+                            <span class="menu-text">Exportar imagen</span>
+                        </button>
+                        <button class="menu-item" data-action="backup">
+                            <span class="menu-icon">💾</span>
+                            <span class="menu-text">Copia de seguridad</span>
+                        </button>
+                        <button class="menu-item" data-action="help">
+                            <span class="menu-icon">❓</span>
+                            <span class="menu-text">Ayuda</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <aside class="tasks-sidebar" id="tasksSidebar">
+                <div class="sidebar-header">
+                    <h2>📋 Mis Tareas</h2>
+                    <button id="newTaskBtn" class="btn btn-primary btn-new-task" title="Nueva tarea">+ Nueva</button>
+                </div>
+                <div id="tasksList" class="tasks-list"></div>
+            </aside>
+
+            <div class="calendar-wrapper">
+                <div id="calendar" class="calendar-grid"></div>
+            </div>
+        </div>
+
+        <div class="status-bar" id="statusBar">
+            <div class="status-bar-left" id="statusBarLeft">
+            </div>
+            <div class="status-bar-right" id="statusBarRight">
+                <div id="statusBarModes"></div>
+                <button id="themeToggleBtn" class="status-theme-btn" title="Cambiar tema">
+                    🌓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CREAR TAREA -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content task-form-modal">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">🎨</span>
+                    <h2>Nueva Tarea</h2>
+                </div>
+                <button class="close-btn" data-close="taskModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="taskName">Nombre <span class="optional-tag">(máx. 25 caracteres)</span></label>
+                        <input type="text" id="taskName" placeholder="Ej: Gimnasio, Reunión, Estudio..." maxlength="25">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Descripción <span class="optional-tag">(opcional, máx. 100 caracteres)</span></label>
+                        <textarea id="taskDescription" placeholder="Detalles adicionales sobre esta tarea..." rows="3" maxlength="100"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-picker-enhanced">
+                            <div class="color-presets">
+                                <span class="color-preset selected" data-color="#ef4444" style="background: #ef4444;" title="Rojo"></span>
+                                <span class="color-preset" data-color="#f97316" style="background: #f97316;" title="Naranja"></span>
+                                <span class="color-preset" data-color="#eab308" style="background: #eab308;" title="Amarillo"></span>
+                                <span class="color-preset" data-color="#84cc16" style="background: #84cc16;" title="Lima"></span>
+                                <span class="color-preset" data-color="#10b981" style="background: #10b981;" title="Verde"></span>
+                                <span class="color-preset" data-color="#06b6d4" style="background: #06b6d4;" title="Cian"></span>
+                                <span class="color-preset" data-color="#0ea5e9" style="background: #0ea5e9;" title="Azul cielo"></span>
+                                <span class="color-preset" data-color="#3b82f6" style="background: #3b82f6;" title="Azul"></span>
+                                <span class="color-preset" data-color="#7339fa" style="background: #7339fa;" title="Violeta"></span>
+                                <span class="color-preset" data-color="#a855f7" style="background: #a855f7;" title="Púrpura"></span>
+                                <span class="color-preset" data-color="#ec4899" style="background: #ec4899;" title="Rosa"></span>
+                                <span class="color-preset" data-color="#64748b" style="background: #64748b;" title="Gris"></span>
+                            </div>
+                            <div class="color-custom-list" id="customColorsList-taskModal"></div>
+                            <div class="color-custom-row">
+                                <input type="color" id="taskColor" class="color-input-circle" value="#ef4444" title="Seleccionar color personalizado">
+                                <div class="color-divider"></div>
+                                <div class="color-info">
+                                    <div id="colorPreview" class="color-preview-circle" style="background: #ef4444;"></div>
+                                    <span id="colorValue" class="color-value">#ef4444</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <div class="priority-selector" id="taskPriority">
+                            <button type="button" class="priority-btn" data-priority="alta" title="Se pintará primero en los días compartidos">
+                                <span class="priority-icon">🔴</span>
+                                <span class="priority-label">Alta</span>
+                            </button>
+                            <button type="button" class="priority-btn active" data-priority="normal">
+                                <span class="priority-icon">🟡</span>
+                                <span class="priority-label">Normal</span>
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="baja" title="Se pintará después en los días compartidos">
+                                <span class="priority-icon">🟢</span>
+                                <span class="priority-label">Baja</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="taskModal">Cancelar</button>
+                <button id="saveTaskBtn" class="btn btn-primary btn-large">✨ Crear tarea</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR TAREA -->
+    <div id="editTaskModal" class="modal">
+        <div class="modal-content task-form-modal">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">✏️</span>
+                    <h2>Editar Tarea</h2>
+                </div>
+                <button class="close-btn" data-close="editTaskModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="editTaskName">Nombre <span class="optional-tag">(máx. 25 caracteres)</span></label>
+                        <input type="text" id="editTaskName" maxlength="25">
+                    </div>
+                    <div class="form-group">
+                        <label for="editTaskDescription">Descripción <span class="optional-tag">(opcional, máx. 100 caracteres)</span></label>
+                        <textarea id="editTaskDescription" rows="3" maxlength="100"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-picker-enhanced">
+                            <div class="color-presets">
+                                <span class="color-preset-edit selected" data-color="#ef4444" style="background: #ef4444;" title="Rojo"></span>
+                                <span class="color-preset-edit" data-color="#f97316" style="background: #f97316;" title="Naranja"></span>
+                                <span class="color-preset-edit" data-color="#eab308" style="background: #eab308;" title="Amarillo"></span>
+                                <span class="color-preset-edit" data-color="#84cc16" style="background: #84cc16;" title="Lima"></span>
+                                <span class="color-preset-edit" data-color="#10b981" style="background: #10b981;" title="Verde"></span>
+                                <span class="color-preset-edit" data-color="#06b6d4" style="background: #06b6d4;" title="Cian"></span>
+                                <span class="color-preset-edit" data-color="#0ea5e9" style="background: #0ea5e9;" title="Azul cielo"></span>
+                                <span class="color-preset-edit" data-color="#3b82f6" style="background: #3b82f6;" title="Azul"></span>
+                                <span class="color-preset-edit" data-color="#7339fa" style="background: #7339fa;" title="Violeta"></span>
+                                <span class="color-preset-edit" data-color="#a855f7" style="background: #a855f7;" title="Púrpura"></span>
+                                <span class="color-preset-edit" data-color="#ec4899" style="background: #ec4899;" title="Rosa"></span>
+                                <span class="color-preset-edit" data-color="#64748b" style="background: #64748b;" title="Gris"></span>
+                            </div>
+                            <div class="color-custom-list" id="customColorsList-editTaskModal"></div>
+                            <div class="color-custom-row">
+                                <input type="color" id="editTaskColor" class="color-input-circle" value="#ef4444" title="Seleccionar color personalizado">
+                                <div class="color-divider"></div>
+                                <div class="color-info">
+                                    <div id="editColorPreview" class="color-preview-circle" style="background: #ef4444;"></div>
+                                    <span id="editColorValue" class="color-value">#ef4444</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <div class="priority-selector" id="editTaskPriority">
+                            <button type="button" class="priority-btn" data-priority="alta">
+                                <span class="priority-icon">🔴</span>
+                                <span class="priority-label">Alta</span>
+                            </button>
+                            <button type="button" class="priority-btn active" data-priority="normal">
+                                <span class="priority-icon">🟡</span>
+                                <span class="priority-label">Normal</span>
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="baja">
+                                <span class="priority-icon">🟢</span>
+                                <span class="priority-label">Baja</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="editTaskModal">Cancelar</button>
+                <button id="saveEditTaskBtn" class="btn btn-primary btn-large">💾 Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TAREAS DEL DÍA -->
+    <div id="dayTasksModal" class="modal">
+        <div class="modal-content task-form-modal">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">📅</span>
+                    <h2 id="dayTasksTitle">Tareas del día</h2>
+                </div>
+                <button class="close-btn" data-close="dayTasksModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="dayTasksList" class="day-tasks-list"></div>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="dayTasksModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⬇⬇⬇ MODAL PROGRESO - REDISEÑADO ⬇⬇⬇ -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content task-form-modal modal-large">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">📊</span>
+                    <h2 id="progressModalTitle">Progreso</h2>
+                </div>
+                <button class="close-btn" data-close="progressModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="progressList" class="progress-list"></div>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="progressModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <!-- ⬆⬆⬆ FIN MODAL PROGRESO ⬆⬆⬆ -->
+
+    <div id="backupModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>💾 Copia de Seguridad</h2>
+                <button class="close-btn" data-close="backupModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="backup-section">
+                    <h3>Exportar Datos</h3>
+                    <p>Descarga todas tus tareas, festivos y configuración en un archivo JSON.</p>
+                    <button id="exportJsonBtn" class="btn btn-primary">📥 Descargar JSON</button>
+                </div>
+                <div class="backup-section">
+                    <h3>Importar Datos</h3>
+                    <p>Carga una copia de seguridad desde un archivo JSON. <strong>Esto reemplazará todos tus datos actuales.</strong></p>
+                    <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+                    <button id="importJsonBtn" class="btn btn-secondary">📤 Cargar JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>❓ Ayuda</h2>
+                <button class="close-btn" data-close="helpModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h3>☰ Panel de tareas</h3>
+                    <p>Pulsa el botón <strong>☰</strong> en la esquina superior izquierda para mostrar u ocultar el panel lateral de tareas.</p>
+                </div>
+                <div class="help-section">
+                    <h3>🎨 Crear y pintar tareas</h3>
+                    <p>Pulsa <strong>"+ Nueva"</strong> para crear una tarea con nombre, descripción, color y prioridad. Una vez creada, haz <strong>click en la tarjeta</strong> para activar el modo pintura y asignarla a los días del calendario.</p>
+                </div>
+                <div class="help-section">
+                    <h3>⚡ Cambiar prioridad rápidamente</h3>
+                    <p>Haz <strong>click directamente sobre el indicador de prioridad</strong> en la tarjeta de la tarea para ciclar entre los tres niveles (Baja → Normal → Alta).</p>
+                </div>
+                <div class="help-section">
+                    <h3>⚡ Prioridades</h3>
+                    <p>Cada tarea tiene una prioridad: <strong>Alta</strong>, <strong>Normal</strong> o <strong>Baja</strong>. Cuando un día tiene varias tareas, la tarea con <strong>mayor prioridad ocupa la franja izquierda</strong>.</p>
+                </div>
+                <div class="help-section">
+                    <h3>✓ Marcar tareas como completadas</h3>
+                    <p>Pulsa el botón <strong>✓</strong> de una tarjeta para activar el modo completar. Luego haz click en los días asignados para marcarlos/desmarcarlos.</p>
+                </div>
+                <div class="help-section">
+                    <h3>📊 Ver información</h3>
+                    <p>Pulsa el botón <strong>📊</strong> de una tarjeta para ver información detallada de esa tarea.</p>
+                </div>
+                <div class="help-section">
+                    <h3>📊 Progreso general</h3>
+                    <p>Desde el menú <strong>"☰ Menú"</strong>, selecciona <strong>"Progreso general"</strong> para ver el progreso de todas las tareas.</p>
+                </div>
+                <div class="help-section">
+                    <h3>🎉 Festivos</h3>
+                    <p>Activa el modo festivo desde el menú. Haz click en cualquier día del calendario para marcarlo/desmarcarlo como festivo.</p>
+                </div>
+                <div class="help-section">
+                    <h3>📷 Exportar imagen</h3>
+                    <p>Guarda el calendario como imagen PNG.</p>
+                </div>
+                <div class="help-section">
+                    <h3>💾 Copia de seguridad</h3>
+                    <p>Exporta o importa todos tus datos en formato JSON.</p>
+                </div>
+                <div class="help-section">
+                    <h3>🌓 Tema</h3>
+                    <p>Pulsa el botón <strong>🌓</strong> en la barra inferior para alternar entre temas claro y oscuro.</p>
+                </div>
+                <div class="help-section">
+                    <h3>⌨️ Atajos de teclado</h3>
+                    <p><strong>Escape</strong>: cancela cualquier modo activo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

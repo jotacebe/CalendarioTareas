@@ -1,0 +1,29 @@
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de Live Server y extensiones
+.live-server.json
+
+# Archivos temporales y de backup
+*.tmp
+*.bak
+*.log
+
+# Node modules (por si acaso se añaden en el futuro)
+node_modules/
+
+# Archivos de entorno
+.env
+.env.local
+
+# Caché de navegadores y herramientas
+.cache/
