@@ -39,14 +39,14 @@
 .modal-large { max-width: 700px; }
 
 .modal-header {
-    padding: 14px 18px;
+    padding: 10px 16px; 
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.modal-header h2 { font-size: 16px; font-weight: 600; }
+.modal-header h2 { font-size: 15px; font-weight: 600; }
 
 .close-btn {
     background: none;
@@ -69,7 +69,7 @@
 .modal-body { padding: 18px; }
 
 .modal-footer {
-    padding: 12px 18px;
+    padding: 10px 16px;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: flex-end;
@@ -115,7 +115,7 @@
 .task-form-modal.modal-large { max-width: 700px; }
 
 .task-form-modal .modal-header-styled {
-    padding: 14px 20px;
+    padding: 10px 18px;
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
     border-bottom: none;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -126,7 +126,7 @@
 
 .task-form-modal .modal-header-styled h2 {
     color: white;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
     margin: 0;
     letter-spacing: 0.2px;
@@ -207,7 +207,7 @@
 }
 
 .task-form-modal .modal-footer-styled {
-    padding: 14px 24px;
+    padding: 10px 18px;
     background: var(--bg);
     border-top: 1px solid var(--border);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
@@ -219,7 +219,11 @@
    COLOR PICKER
    ═══════════════════════════════════════════════════════════════ */
 
-.color-picker-enhanced { display: flex; flex-direction: column; gap: 12px; }
+.color-picker-enhanced { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 16px; /* ⬅️ AUMENTADO: Antes era 12px */
+}
 
 .color-presets {
     display: grid;
@@ -255,9 +259,9 @@
     grid-template-columns: repeat(12, 1fr);
     gap: 8px;
     width: 100%;
+    height: 50px; /* ⬅️ AUMENTADO: Antes era 32px, ahora da más espacio vertical */
+    align-content: start;
 }
-
-.color-custom-list:empty { display: none; }
 
 .color-custom-list-label {
     grid-column: 1 / -1;
@@ -270,8 +274,8 @@
 }
 
 .color-custom-swatch {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+    width: 100%; /* ⬅️ CAMBIO: Igual que .color-preset */
+    aspect-ratio: 1 / 1; /* ⬅️ CAMBIO: Igual que .color-preset */
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid rgba(0, 0, 0, 0.08);
@@ -317,8 +321,8 @@
 .color-custom-row {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 18px;
+    gap: 8px;
+    padding: 6px 10px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -340,8 +344,8 @@
 }
 
 .color-preview-circle {
-    width: 36px;
-    height: 36px;
+    width: 28px; /* ⬅️ AJUSTADO: Igual que el input */
+    height: 28px; /* ⬅️ AJUSTADO: Igual que el input */
     border-radius: 50%;
     border: 2px solid var(--border);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -350,17 +354,19 @@
 
 .color-value {
     font-family: 'Courier New', 'Consolas', monospace;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     text-align: center;
 }
 
 .color-input-circle {
-    width: 40px;
-    height: 40px;
+    width: 100%; /* ⬅️ CAMBIO: Igual que los otros círculos */
+    aspect-ratio: 1 / 1; /* ⬅️ NUEVO: Igual que los otros círculos */
+    max-width: 28px; /* ⬅️ NUEVO: Limita el tamaño máximo */
+    max-height: 28px; /* ⬅️ NUEVO: Limita la altura */
     border: 2px solid var(--border);
     border-radius: 50%;
     cursor: pointer;
@@ -413,21 +419,24 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.priority-btn.active[data-priority="alta"] {
+.priority-btn.active[data-priority="alta"], .priority-btn.alta.active {
     border-color: var(--danger);
     background: rgba(239, 68, 68, 0.08);
     color: var(--danger);
 }
 
-.priority-btn.active[data-priority="normal"] {
+.priority-btn.active[data-priority="normal"], .priority-btn.normal.active {
     border-color: var(--warning);
     background: rgba(245, 158, 11, 0.1);
     color: #b45309;
 }
 
-[data-theme="dark"] .priority-btn.active[data-priority="normal"] { color: var(--warning); }
+[data-theme="dark"] .priority-btn.active[data-priority="normal"], 
+[data-theme="dark"] .priority-btn.normal.active { 
+    color: var(--warning); 
+}
 
-.priority-btn.active[data-priority="baja"] {
+.priority-btn.active[data-priority="baja"], .priority-btn.baja.active {
     border-color: var(--success);
     background: rgba(16, 185, 129, 0.08);
     color: var(--success);

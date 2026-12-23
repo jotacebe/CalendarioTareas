@@ -10,7 +10,8 @@
 
 .task-item {
     padding: 12px 14px;
-    border: 2px solid var(--border);
+    border: 1.5px solid var(--task-color); /* ⬅️ Todos los bordes del color de la tarea */
+    border-left: 4px solid var(--task-color); /* ⬅️ Borde izquierdo más grueso */
     background: var(--card-bg);
     border-radius: 10px;
     display: flex;
@@ -32,15 +33,6 @@
     min-width: 0;
 }
 
-.task-item-color {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    border: 2px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
 .task-item-name {
     flex: 1;
     min-width: 0;
@@ -56,7 +48,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-left: 32px;
+    padding-left: 0;
 }
 
 .task-item-priority {
@@ -81,8 +73,35 @@
     flex-shrink: 0;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   ESTADO DE LA TAREA (con colores)
+   ═══════════════════════════════════════════════════════════════ */
+
+.task-item-status {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.task-item-status.completed {
+    color: var(--success);
+}
+
+.task-item-status.pending {
+    color: var(--warning);
+}
+
+.task-item-status.expired {
+    color: var(--danger);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ESTADOS ESPECIALES (completado y caducado)
+   ═══════════════════════════════════════════════════════════════ */
+
 .task-item.completed {
-    opacity: 0.5;
+    opacity: 0.7;
 }
 
 .task-item.completed .task-item-name {
@@ -91,12 +110,16 @@
 }
 
 .task-item.expired {
-    opacity: 0.6;
+    opacity: 0.8;
 }
 
 .task-item.expired .task-item-name {
     font-style: italic;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   BOTONES DE ACCIÓN
+   ═══════════════════════════════════════════════════════════════ */
 
 .task-check-btn {
     width: 28px;
@@ -157,6 +180,10 @@
     transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   ESTADO VACÍO
+   ═══════════════════════════════════════════════════════════════ */
 
 .no-tasks {
     text-align: center;

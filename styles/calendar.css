@@ -207,17 +207,20 @@ body.holiday-mode .day:not(.empty):hover {
     position: relative;
 }
 
-/* ⬇⬇⬇ CAMBIO: Al pasar el ratón, colorear el resto de bordes ⬇⬇⬇ */
 .task-card:hover {
     border-color: var(--task-color);
-    border-left: 4px solid var(--task-color); /* Mantenemos el grosor de 3px */
+    border-left: 4px solid var(--task-color);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
+/* ⬇⬇⬇ CAMBIO: Tarea activa con todos los bordes coloreados ⬇⬇⬇ */
 .task-card.active {
+    border: 1px solid var(--task-color);
+    border-left: 4px solid var(--task-color);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
+/* ⬆⬆⬆ FIN ⬆⬆⬆ */
 
 .task-card-row1 {
     display: flex;

@@ -188,6 +188,7 @@
 .progress-item-content-inner {
     padding: 0 14px 12px;
     border-top: 1px solid var(--border);
+    background: var(--card-bg);
 }
 
 .progress-description {
@@ -195,6 +196,7 @@
     padding: 10px 12px;
     border-radius: 6px;
     margin-top: 12px;
+    margin-bottom: 16px;
     border: 1px solid var(--border);
     font-size: 13px;
     color: var(--text);
@@ -210,36 +212,98 @@
     margin-bottom: 4px;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   BARRA DE PROGRESO DE LA TAREA (rediseñada)
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-bar-wrapper {
+    position: relative;
+    margin-top: 16px;
+    padding-top: 35px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+}
+
+.progress-bar-percent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
 .progress-bar-container {
-    background: var(--border);
-    border-radius: 7px;
-    height: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    height: 18px;
     overflow: hidden;
     position: relative;
-    margin-top: 12px;
+    box-sizing: border-box;
 }
 
 .progress-bar {
     height: 100%;
     background: var(--primary);
-    transition: width 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
+    transition: width 0.4s ease;
+    border-radius: 0;
+    display: block;
+}
+
+.progress-bar-days {
+    margin-top: 4px;
     font-size: 11px;
-    font-weight: 700;
+    color: var(--text-light);
+    font-weight: 500;
+    text-align: right;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   INFO REORGANIZADA (cuadros individuales)
+   VISTA PLANA (Modal de información de tarea única)
    ═══════════════════════════════════════════════════════════════ */
 
-.progress-info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+.progress-flat-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.progress-item.flat-view {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--task-color);
+}
+
+.progress-item.flat-view .progress-item-content {
+    max-height: none;
+    overflow: visible;
+    min-height: 550px;
+}
+
+.progress-item.flat-view .progress-item-content-inner.no-border-top {
+    border-top: none;
+    padding-top: 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INFO REORGANIZADA (cuadros compactos en 1 fila)
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-info-row {
+    display: flex;
+    flex-direction: row;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.progress-info-row .progress-info-card {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .progress-info-card {
@@ -247,12 +311,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px 8px;
+    padding: 6px 8px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     text-align: center;
-    gap: 4px;
+    gap: 2px;
 }
 
 .progress-info-card-label {
@@ -276,11 +340,36 @@
 .progress-info-card-value.expired { color: var(--danger); }
 
 /* ═══════════════════════════════════════════════════════════════
-   LISTADO DE DÍAS ASIGNADOS (comprimible)
+   CUADROS DE ESTADÍSTICAS FILTRABLES
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-info-card.filterable {
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    position: relative;
+}
+
+.progress-info-card.filterable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.progress-info-card.filterable.active {
+    border-color: var(--task-color);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb, 99, 102, 241), 0.15);
+}
+
+.progress-info-row.has-filters .progress-info-card.filterable:not(.active) {
+    opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LISTADO DE DÍAS ASIGNADOS (rediseñado compacto)
    ═══════════════════════════════════════════════════════════════ */
 
 .progress-days-section {
-    margin-top: 12px;
+    margin-top: 16px;
 }
 
 .progress-days-header {
@@ -318,10 +407,11 @@
 .progress-days-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    max-height: 280px;
+    height: 280px; /* ⬅️ CAMBIO: De max-height a height fijo */
     overflow-y: auto;
     transition: max-height 0.35s ease, opacity 0.25s ease;
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
 
 .progress-days-section.collapsed .progress-days-list {
@@ -334,16 +424,24 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 12px;
-    background: var(--bg);
-    border-radius: 6px;
-    border: 1px solid var(--border);
+    padding: 8px 12px;
+    background: transparent;
+    border-bottom: 1px solid var(--border);
     font-size: 12px;
+    transition: background 0.15s;
+}
+
+.progress-day-item:last-child {
+    border-bottom: none;
+}
+
+.progress-day-item:hover {
+    background: var(--bg);
 }
 
 .progress-day-stripe {
     width: 4px;
-    height: 30px;
+    height: 22px;
     border-radius: 2px;
     flex-shrink: 0;
 }
@@ -354,8 +452,9 @@
 
 .progress-day-text {
     display: flex;
-    flex-direction: column;
-    gap: 0px;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
     flex: 1;
     min-width: 0;
 }
@@ -364,26 +463,44 @@
     font-weight: 600;
     color: var(--text);
     font-size: 12px;
-    line-height: 1.3;
+    line-height: 1;
+}
+
+.progress-day-separator {
+    color: var(--text-light);
+    font-size: 10px;
+    line-height: 1;
 }
 
 .progress-day-weekday {
     color: var(--text-light);
     font-size: 11px;
-    line-height: 1.2;
+    line-height: 1;
+    text-transform: capitalize;
 }
 
 .progress-day-status {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
     flex-shrink: 0;
+    line-height: 1;
+    padding: 0;
+    border-radius: 0;
 }
 
 .progress-day-status.completed { color: var(--success); }
 .progress-day-status.pending { color: var(--warning); }
 .progress-day-status.expired { color: var(--danger); }
+
+.progress-day-remaining {
+    font-size: 10px;
+    color: var(--text-light);
+    font-weight: 500;
+    font-style: italic;
+    margin-left: 4px;
+}
 
 .progress-no-days {
     text-align: center;
@@ -398,4 +515,9 @@
     color: var(--text-light);
     padding: 40px 20px;
     font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .progress-info-row { flex-wrap: wrap; }
+    .progress-info-row .progress-info-card { flex: 1 1 calc(50% - 4px); }
 }

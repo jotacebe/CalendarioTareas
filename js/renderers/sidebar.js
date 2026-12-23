@@ -20,13 +20,9 @@ export function renderTasksSidebar(app) {
         const isActive = app.activeTaskId === task.id;
         
         card.style.setProperty('--task-color', task.color);
-                
+        
         if (isActive) {
-            card.classList.add('active');
-            
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            const bgLightness = isDark ? 10 : 95;
-            card.style.background = hexToHSLWithLightness(task.color, bgLightness);
+            card.classList.add('active');           
         }
 
         const totalDays = task.dates.length;

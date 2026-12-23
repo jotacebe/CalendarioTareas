@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   MODES: Gestión de modos de interacción
+    MODES: Gestión de modos de interacción
    - Modo pintura: asignar/quitar tareas de días
    - Modo completar: marcar días como completados
    - Modo festivos: marcar/desmarcar días festivos
