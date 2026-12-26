@@ -1,70 +1,271 @@
 /* ═══════════════════════════════════════════════════════════════
-   BARRA DE PROGRESO GENERAL (dentro del modal)
+   MODAL DE PROGRESO GENERAL - TAMAÑO FIJO
    ═══════════════════════════════════════════════════════════════ */
 
-.modal-general-progress {
+#progressModal .modal-content {
+    height: 680px;
+    display: flex;
+    flex-direction: column;
+}
+
+#progressModal .modal-body {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#progressList {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESUMEN ESTADÍSTICO GLOBAL
+   ═══════════════════════════════════════════════════════════════ */
+
+.global-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.global-stat-card {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
-}
-
-.mgp-header {
+    border-radius: 8px;
+    padding: 16px 8px;
+    text-align: center;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 10px;
+    gap: 6px;
 }
 
-.mgp-title {
-    font-size: 15px;
+.global-stat-card .stat-value {
+    font-size: 28px;
     font-weight: 700;
     color: var(--text);
+    line-height: 1;
 }
 
-.mgp-percent {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--success);
-    letter-spacing: -0.5px;
-}
-
-.mgp-bar {
-    height: 14px;
-    background: var(--border);
-    border-radius: 7px;
-    overflow: hidden;
-    margin-bottom: 10px;
-}
-
-.mgp-bar-fill {
-    height: 100%;
-    background: var(--success);
-    border-radius: 7px;
-    transition: width 0.5s ease;
-}
-
-.mgp-footer {
-    display: flex;
-    justify-content: space-between;
+.global-stat-card .stat-label {
     font-size: 12px;
+    font-weight: 600;
     color: var(--text-light);
-    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   SEPARADOR ENTRE PROGRESO GENERAL Y LISTA DE TAREAS
-   ═══════════════════════════════════════════════════════════════ */
+.global-stat-card.completed .stat-value { color: var(--success); }
+.global-stat-card.pending .stat-value { color: var(--warning); }
+.global-stat-card.expired .stat-value { color: var(--danger); }
 
-.progress-separator {
+.progress-section-separator {
     height: 1px;
     background: var(--border);
-    margin: 4px 0 12px;
+    margin: 14px 0;
+    flex-shrink: 0;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   MODAL PROGRESO - ACORDEÓN
+   SELECTOR DE ORDENACIÓN (Encima de la lista)
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-sort-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+}
+
+.progress-sort-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.progress-sort-select {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    min-width: 180px;
+}
+
+.progress-sort-select:focus {
+    border-color: var(--primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LISTA DE TAREAS COMPACTA
+   ═══════════════════════════════════════════════════════════════ */
+
+.compact-tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+    padding-top: 2px;
+    margin-top: -2px;
+}
+
+/* ⬇⬇⬇ CAMBIO: Barra de desplazamiento del color corporativo ⬇⬇⬇ */
+.compact-tasks-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+}
+
+.compact-tasks-list::-webkit-scrollbar {
+    width: 6px;
+}
+.compact-tasks-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.compact-tasks-list::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+.compact-tasks-list::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+    filter: brightness(0.85);
+}
+/* ⬆⬆⬆ FIN ⬆⬆⬆ */
+
+.compact-task-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--task-color);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.compact-task-card:hover {
+    border-color: var(--task-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.compact-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.compact-card-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.compact-card-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compact-card-percent {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--task-color);
+    flex-shrink: 0;
+}
+
+.compact-card-progress {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.compact-card-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.compact-card-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.stat-completed { color: var(--success); }
+.stat-pending { color: var(--warning); }
+.stat-expired { color: var(--danger); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FILTROS INFERIORES (Ocupan todo el ancho)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ⬇⬇⬇ CAMBIO: Filtros ocupan todo el ancho ⬇⬇⬇ */
+.progress-filters-full {
+    display: flex;
+    gap: 0;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.filter-btn-full {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    border-right: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.filter-btn-full:last-child {
+    border-right: none;
+}
+
+.filter-btn-full:hover {
+    background: var(--bg);
+    color: var(--primary);
+}
+
+.filter-btn-full.active {
+    background: var(--primary);
+    color: white;
+}
+/* ⬆⬆⬆ FIN ⬆⬆⬆ */
+
+/* ═══════════════════════════════════════════════════════════════
+   MODAL PROGRESO - ACORDEÓN (Vista individual, se mantiene)
    ═══════════════════════════════════════════════════════════════ */
 
 .progress-list {
@@ -89,8 +290,11 @@
 .progress-item.task-hoverable:not(.expanded):hover {
     border-color: var(--task-color);
     border-left-color: var(--task-color);
-    background: var(--task-bg);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.progress-item.task-hoverable:not(.expanded):not(.days-collapsed):hover {
+    background: var(--task-bg);
 }
 
 .progress-item-header {
@@ -212,10 +416,6 @@
     margin-bottom: 4px;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   BARRA DE PROGRESO DE LA TAREA (rediseñada)
-   ═══════════════════════════════════════════════════════════════ */
-
 .progress-bar-wrapper {
     position: relative;
     margin-top: 16px;
@@ -259,10 +459,6 @@
     text-align: right;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   VISTA PLANA (Modal de información de tarea única)
-   ═══════════════════════════════════════════════════════════════ */
-
 .progress-flat-title {
     font-size: 20px;
     font-weight: 700;
@@ -280,17 +476,19 @@
 .progress-item.flat-view .progress-item-content {
     max-height: none;
     overflow: visible;
-    min-height: 550px;
+    height: 580px;
+    display: flex;
+    flex-direction: column;
 }
 
 .progress-item.flat-view .progress-item-content-inner.no-border-top {
     border-top: none;
     padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   INFO REORGANIZADA (cuadros compactos en 1 fila)
-   ═══════════════════════════════════════════════════════════════ */
 
 .progress-info-row {
     display: flex;
@@ -339,10 +537,6 @@
 .progress-info-card-value.pending { color: var(--warning); }
 .progress-info-card-value.expired { color: var(--danger); }
 
-/* ═══════════════════════════════════════════════════════════════
-   CUADROS DE ESTADÍSTICAS FILTRABLES
-   ═══════════════════════════════════════════════════════════════ */
-
 .progress-info-card.filterable {
     cursor: pointer;
     transition: all 0.2s;
@@ -364,25 +558,20 @@
     opacity: 0.5;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   LISTADO DE DÍAS ASIGNADOS (rediseñado compacto)
-   ═══════════════════════════════════════════════════════════════ */
-
 .progress-days-section {
     margin-top: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .progress-days-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    cursor: pointer;
     padding: 6px 0;
-    user-select: none;
-}
-
-.progress-days-header:hover {
-    opacity: 0.8;
+    flex-shrink: 0;
 }
 
 .progress-days-title {
@@ -394,30 +583,14 @@
     margin: 0;
 }
 
-.progress-days-toggle {
-    font-size: 11px;
-    color: var(--text-light);
-    transition: transform 0.25s ease;
-}
-
-.progress-days-section.collapsed .progress-days-toggle {
-    transform: rotate(-90deg);
-}
-
 .progress-days-list {
     display: flex;
     flex-direction: column;
-    height: 280px; /* ⬅️ CAMBIO: De max-height a height fijo */
+    flex: 1;
+    min-height: 120px;
     overflow-y: auto;
-    transition: max-height 0.35s ease, opacity 0.25s ease;
     border: 1px solid var(--border);
     border-radius: 8px;
-}
-
-.progress-days-section.collapsed .progress-days-list {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
 }
 
 .progress-day-item {
@@ -517,7 +690,45 @@
     font-style: italic;
 }
 
+.progress-filter-hint {
+    font-size: 10px;
+    color: var(--text-light);
+    font-style: italic;
+    text-align: center;
+    margin-top: 6px;
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+}
+
+.progress-days-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--task-color) transparent;
+}
+
+.progress-days-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.progress-days-list::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 4px;
+}
+
+.progress-days-list::-webkit-scrollbar-thumb {
+    background: var(--task-color);
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.progress-days-list::-webkit-scrollbar-thumb:hover {
+    background: var(--task-color);
+    filter: brightness(0.85);
+}
+
 @media (max-width: 600px) {
+    .global-stats-grid { grid-template-columns: repeat(2, 1fr); }
     .progress-info-row { flex-wrap: wrap; }
     .progress-info-row .progress-info-card { flex: 1 1 calc(50% - 4px); }
+    .progress-filters-full { flex-wrap: wrap; }
+    .filter-btn-full { flex: 1 1 calc(50% - 1px); }
 }

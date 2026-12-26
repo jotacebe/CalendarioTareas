@@ -21,12 +21,6 @@ import {
 // EXPORTAR IMAGEN PNG
 // ═══════════════════════════════════════════════════════════════
 
-/**
- * Exporta el calendario como imagen PNG.
- * Intenta usar File System Access API para elegir carpeta.
- * Si no está disponible, usa descarga directa.
- * @param {Object} app - Instancia de CalendarApp
- */
 export async function exportCalendarImage(app) {
     const blob = await generateCalendarBlob(app);
     const fileName = `calendario-${app.currentYear}.png`;
@@ -63,12 +57,6 @@ export async function exportCalendarImage(app) {
     }
 }
 
-/**
- * Abre el diálogo para elegir una nueva carpeta y guarda la imagen.
- * @param {Object} app - Instancia de CalendarApp
- * @param {Blob} blob - Imagen PNG
- * @param {string} fileName - Nombre del archivo
- */
 async function pickAndSaveNewDir(app, blob, fileName) {
     const fileHandle = await window.showSaveFilePicker({
         suggestedName: fileName,
@@ -95,12 +83,6 @@ async function pickAndSaveNewDir(app, blob, fileName) {
     showExportNotification(`✓ Imagen guardada`);
 }
 
-/**
- * Guarda la imagen en una carpeta ya recordada.
- * @param {FileSystemDirectoryHandle} dirHandle - Handle de la carpeta
- * @param {Blob} blob - Imagen PNG
- * @param {string} fileName - Nombre del archivo
- */
 async function saveToDirHandle(dirHandle, blob, fileName) {
     const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
     const writable = await fileHandle.createWritable();
@@ -108,11 +90,6 @@ async function saveToDirHandle(dirHandle, blob, fileName) {
     await writable.close();
 }
 
-/**
- * Descarga alternativa para navegadores sin File System Access API.
- * @param {Blob} blob - Imagen PNG
- * @param {string} fileName - Nombre del archivo
- */
 function fallbackDownload(blob, fileName) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -122,10 +99,6 @@ function fallbackDownload(blob, fileName) {
     URL.revokeObjectURL(url);
 }
 
-/**
- * Muestra una notificación visual de exportación.
- * @param {string} message - Mensaje a mostrar
- */
 export function showExportNotification(message) {
     const notif = document.createElement('div');
     notif.textContent = message;
@@ -155,10 +128,6 @@ export function showExportNotification(message) {
 // EXPORTAR/IMPORTAR JSON
 // ═══════════════════════════════════════════════════════════════
 
-/**
- * Exporta todos los datos (tareas, festivos, tema) como archivo JSON.
- * @param {Object} app - Instancia de CalendarApp
- */
 export function exportToJson(app) {
     const data = {
         version: '1.2',
@@ -180,12 +149,6 @@ export function exportToJson(app) {
     showExportNotification('✓ Datos exportados correctamente');
 }
 
-/**
- * Importa datos desde un archivo JSON.
- * Reemplaza todos los datos actuales tras confirmación.
- * @param {Object} app - Instancia de CalendarApp
- * @param {File} file - Archivo JSON
- */
 export function importFromJson(app, file) {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -226,11 +189,6 @@ export function importFromJson(app, file) {
 // GENERACIÓN DE IMAGEN (CANVAS)
 // ═══════════════════════════════════════════════════════════════
 
-/**
- * Genera un Blob con la imagen PNG del calendario.
- * @param {Object} app - Instancia de CalendarApp
- * @returns {Promise<Blob>} Blob de la imagen PNG
- */
 async function generateCalendarBlob(app) {
     return new Promise((resolve) => {
         const scale = 2;
@@ -281,21 +239,6 @@ async function generateCalendarBlob(app) {
     });
 }
 
-/**
- * Dibuja un mes completo en el canvas.
- * @param {Object} app - Instancia de CalendarApp
- * @param {CanvasRenderingContext2D} ctx - Contexto del canvas
- * @param {number} month - Índice del mes (0-11)
- * @param {number} x - Posición X
- * @param {number} y - Posición Y
- * @param {number} w - Ancho
- * @param {number} h - Alto
- * @param {string} cardBg - Color de fondo de la tarjeta
- * @param {string} textColor - Color del texto principal
- * @param {string} textLight - Color del texto secundario
- * @param {string} dayBg - Color de fondo de los días
- * @param {string} borderColor - Color del borde
- */
 function drawMonthOnCanvas(app, ctx, month, x, y, w, h, cardBg, textColor, textLight, dayBg, borderColor) {
     ctx.fillStyle = cardBg;
     roundRect(ctx, x, y, w, h, 8);
@@ -438,5 +381,120 @@ function drawMonthOnCanvas(app, ctx, month, x, y, w, h, cardBg, textColor, textL
         ctx.font = 'bold 12px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(day.toString(), cellCenterX, cellCenterY + 4);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODAL DE EXPORTACIÓN CON VISTA PREVIA (NUEVO)
+// ═══════════════════════════════════════════════════════════════
+
+let currentPreviewUrl = null;
+
+export async function openExportModal(app) {
+    const modal = document.getElementById('exportModal');
+    const previewImg = document.getElementById('exportPreviewImage');
+    const loading = document.getElementById('exportLoading');
+    const yearInfo = document.getElementById('exportYearInfo');
+    const folderPath = document.getElementById('exportFolderPath');
+    const saveBtn = document.getElementById('exportSaveBtn');
+    const changeFolderBtn = document.getElementById('exportChangeFolderBtn');
+    const closeBtn = modal.querySelector('[data-close="exportModal"]');
+
+    if (!modal) return;
+
+    if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+        currentPreviewUrl = null;
+    }
+
+    previewImg.style.display = 'none';
+    loading.style.display = 'block';
+    saveBtn.disabled = true;
+    saveBtn.textContent = '💾 Guardar imagen';
+    yearInfo.textContent = app.currentYear;
+    
+    if (app.dirHandle) {
+        folderPath.textContent = 'Carpeta recordada activa';
+        folderPath.style.color = 'var(--success)';
+    } else {
+        folderPath.textContent = 'Carpeta no seleccionada (descarga por defecto)';
+        folderPath.style.color = 'var(--text-light)';
+    }
+
+    app.openModal('exportModal');
+
+    const closeHandler = () => {
+        if (currentPreviewUrl) {
+            URL.revokeObjectURL(currentPreviewUrl);
+            currentPreviewUrl = null;
+        }
+    };
+    closeBtn.addEventListener('click', closeHandler, { once: true });
+
+    try {
+        const blob = await generateCalendarBlob(app);
+        currentPreviewUrl = URL.createObjectURL(blob);
+        
+        previewImg.src = currentPreviewUrl;
+        previewImg.style.display = 'block';
+        loading.style.display = 'none';
+        saveBtn.disabled = false;
+
+        saveBtn.onclick = async () => {
+            saveBtn.disabled = true;
+            saveBtn.textContent = '⏳ Guardando...';
+            const fileName = `calendario-${app.currentYear}.png`;
+            
+            try {
+                if (app.dirHandle && 'showSaveFilePicker' in window) {
+                    try {
+                        const permission = await app.dirHandle.queryPermission({ mode: 'readwrite' });
+                        if (permission !== 'granted') {
+                            const req = await app.dirHandle.requestPermission({ mode: 'readwrite' });
+                            if (req !== 'granted') throw new Error('Permiso denegado');
+                        }
+                        await saveToDirHandle(app.dirHandle, blob, fileName);
+                        showExportNotification(`✓ Guardado en la carpeta recordada`);
+                    } catch (e) {
+                        console.warn('Error con carpeta guardada, pidiendo nueva:', e);
+                        await pickAndSaveNewDir(app, blob, fileName);
+                    }
+                } else if ('showSaveFilePicker' in window) {
+                    await pickAndSaveNewDir(app, blob, fileName);
+                } else {
+                    fallbackDownload(blob, fileName);
+                    showExportNotification('✓ Imagen descargada');
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    console.error('Error al guardar:', e);
+                    fallbackDownload(blob, fileName);
+                }
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = '💾 Guardar imagen';
+                app.closeModal('exportModal');
+                closeHandler();
+            }
+        };
+
+        changeFolderBtn.onclick = async () => {
+            if ('showSaveFilePicker' in window) {
+                try {
+                    const fileName = `calendario-${app.currentYear}.png`;
+                    await pickAndSaveNewDir(app, blob, fileName);
+                    folderPath.textContent = 'Nueva carpeta recordada';
+                    folderPath.style.color = 'var(--success)';
+                } catch (e) {
+                    if (e.name !== 'AbortError') console.error('Error al cambiar carpeta:', e);
+                }
+            } else {
+                alert('Tu navegador no soporta la selección de carpetas.');
+            }
+        };
+
+    } catch (error) {
+        console.error('Error al generar la imagen:', error);
+        loading.textContent = '❌ Error al generar la vista previa';
     }
 }

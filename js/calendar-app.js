@@ -1,7 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════
-   CALENDAR-APP: Clase principal que orquesta la aplicación
-   ═══════════════════════════════════════════════════════════════ */
-
 import {
     loadFromStorage,
     saveToStorage,
@@ -83,10 +79,6 @@ export class CalendarApp {
         this.renderCustomColors('editTaskModal');
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // WRAPPERS
-    // ═══════════════════════════════════════════════════════════
-
     setActiveTask(taskId) { setAppActiveTask(this, taskId); }
     setCompleteMode(taskId) { setAppCompleteMode(this, taskId); }
     clearActiveMode() { clearAppActiveMode(this); }
@@ -111,10 +103,6 @@ export class CalendarApp {
     exportToJsonData() { exportToJson(this); }
     importFromJsonData(file) { importFromJson(this, file); }
     showNotification(msg) { showExportNotification(msg); }
-
-    // ═══════════════════════════════════════════════════════════
-    // COLORES PERSONALIZADOS
-    // ═══════════════════════════════════════════════════════════
 
     renderCustomColors(modalId) {
         const containerId = modalId === 'taskModal' ? 'customColorsList-taskModal' : 'customColorsList-editTaskModal';
@@ -173,10 +161,6 @@ export class CalendarApp {
             this.renderCustomColors('editTaskModal');
         }
     }
-
-    // ═══════════════════════════════════════════════════════════
-    // ESTADO Y CONFIGURACIÓN
-    // ═══════════════════════════════════════════════════════════
 
     applyTheme() {
         document.documentElement.setAttribute('data-theme', this.theme);
@@ -285,10 +269,6 @@ export class CalendarApp {
 
         document.documentElement.style.setProperty('--day-aspect-ratio', `${safeAspectRatio} / 1`);
     }
-
-    // ═══════════════════════════════════════════════════════════
-    // SELECTORES Y MODALES
-    // ═══════════════════════════════════════════════════════════
 
     setupPrioritySelector(containerId, onSelect) {
         const container = document.getElementById(containerId);
@@ -463,10 +443,6 @@ export class CalendarApp {
     closeModal(modalId) {
         document.getElementById(modalId).classList.remove('active');
     }
-
-    // ═══════════════════════════════════════════════════════════
-    // EVENT LISTENERS
-    // ═══════════════════════════════════════════════════════════
 
     setupEventListeners() {
         document.getElementById('prevYear').addEventListener('click', () => {

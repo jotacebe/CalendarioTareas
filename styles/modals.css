@@ -219,11 +219,7 @@
    COLOR PICKER
    ═══════════════════════════════════════════════════════════════ */
 
-.color-picker-enhanced { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 16px; /* ⬅️ AUMENTADO: Antes era 12px */
-}
+.color-picker-enhanced { display: flex; flex-direction: column; gap: 12px; }
 
 .color-presets {
     display: grid;
@@ -259,7 +255,7 @@
     grid-template-columns: repeat(12, 1fr);
     gap: 8px;
     width: 100%;
-    height: 50px; /* ⬅️ AUMENTADO: Antes era 32px, ahora da más espacio vertical */
+    height: 32px;
     align-content: start;
 }
 
@@ -274,8 +270,8 @@
 }
 
 .color-custom-swatch {
-    width: 100%; /* ⬅️ CAMBIO: Igual que .color-preset */
-    aspect-ratio: 1 / 1; /* ⬅️ CAMBIO: Igual que .color-preset */
+    width: 100%;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid rgba(0, 0, 0, 0.08);
@@ -344,8 +340,8 @@
 }
 
 .color-preview-circle {
-    width: 28px; /* ⬅️ AJUSTADO: Igual que el input */
-    height: 28px; /* ⬅️ AJUSTADO: Igual que el input */
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: 2px solid var(--border);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -363,10 +359,10 @@
 }
 
 .color-input-circle {
-    width: 100%; /* ⬅️ CAMBIO: Igual que los otros círculos */
-    aspect-ratio: 1 / 1; /* ⬅️ NUEVO: Igual que los otros círculos */
-    max-width: 28px; /* ⬅️ NUEVO: Limita el tamaño máximo */
-    max-height: 28px; /* ⬅️ NUEVO: Limita la altura */
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 28px;
+    max-height: 28px;
     border: 2px solid var(--border);
     border-radius: 50%;
     cursor: pointer;
@@ -530,4 +526,82 @@
 @media (max-width: 600px) {
     .color-presets, .color-custom-list { grid-template-columns: repeat(6, 1fr); }
     .progress-info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODAL EXPORTAR IMAGEN (NUEVO)
+   ═══════════════════════════════════════════════════════════════ */
+
+.modal-medium {
+    max-width: 600px;
+}
+
+.export-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.export-preview-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.export-preview-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+.export-loading {
+    position: absolute;
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+    text-align: center;
+    padding: 20px;
+}
+
+.export-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.export-info-text {
+    font-size: 14px;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.export-folder-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-light);
+    transition: all 0.2s;
+}
+
+.export-folder-info .folder-icon {
+    font-size: 16px;
+}
+
+#exportSaveBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

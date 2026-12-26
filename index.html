@@ -262,7 +262,7 @@
         </div>
     </div>
 
-    <!-- ⬇⬇⬇ MODAL PROGRESO - REDISEÑADO ⬇⬇⬇ -->
+    <!-- MODAL PROGRESO -->
     <div id="progressModal" class="modal">
         <div class="modal-content task-form-modal modal-large">
             <div class="modal-header modal-header-styled">
@@ -280,7 +280,6 @@
             </div>
         </div>
     </div>
-    <!-- ⬆⬆⬆ FIN MODAL PROGRESO ⬆⬆⬆ -->
 
     <div id="backupModal" class="modal">
         <div class="modal-content modal-small">
@@ -359,6 +358,36 @@
                     <h3>⌨️ Atajos de teclado</h3>
                     <p><strong>Escape</strong>: cancela cualquier modo activo.</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EXPORTAR IMAGEN (NUEVO) -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content modal-medium">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">📷</span>
+                    <h2>Exportar Calendario</h2>
+                </div>
+                <button class="close-btn" data-close="exportModal">&times;</button>
+            </div>
+            <div class="modal-body export-modal-body">
+                <div class="export-preview-container">
+                    <img id="exportPreviewImage" class="export-preview-image" alt="Vista previa del calendario">
+                    <div id="exportLoading" class="export-loading">⏳ Generando vista previa de alta resolución...</div>
+                </div>
+                <div class="export-info">
+                    <p class="export-info-text">Se generará una imagen PNG del calendario completo del año <strong id="exportYearInfo">2026</strong>.</p>
+                    <div class="export-folder-info" id="exportFolderInfo">
+                        <span class="folder-icon">📁</span>
+                        <span id="exportFolderPath">Carpeta no seleccionada</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button id="exportChangeFolderBtn" class="btn btn-secondary">Cambiar carpeta</button>
+                <button id="exportSaveBtn" class="btn btn-primary btn-large" disabled>💾 Guardar imagen</button>
             </div>
         </div>
     </div>

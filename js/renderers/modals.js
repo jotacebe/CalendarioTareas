@@ -19,7 +19,7 @@ import {
 } from '../utils.js';
 
 // ═══════════════════════════════════════════════════════════════
-// MODAL: CREAR / EDITAR TAREA (Tamaño 100% estable, sin saltos)
+// MODAL: CREAR / EDITAR TAREA
 // ═══════════════════════════════════════════════════════════════
 
 export function showTaskForm(app, task = null) {
@@ -32,13 +32,11 @@ export function showTaskForm(app, task = null) {
     const currentColor = task ? task.color : '#ef4444';
     const currentPriority = task ? task.priority : 'normal';
 
-    // 1. Título
     const title = document.createElement('h2');
     title.textContent = isEditing ? 'Editar Tarea' : 'Nueva Tarea';
     title.className = 'modal-form-title';
     form.appendChild(title);
 
-    // 2. Nombre de la tarea
     const nameGroup = document.createElement('div');
     nameGroup.className = 'form-group';
     const nameLabel = document.createElement('label');
@@ -52,7 +50,6 @@ export function showTaskForm(app, task = null) {
     nameGroup.appendChild(nameInput);
     form.appendChild(nameGroup);
 
-    // 3. Descripción
     const descGroup = document.createElement('div');
     descGroup.className = 'form-group';
     const descLabel = document.createElement('label');
@@ -64,7 +61,6 @@ export function showTaskForm(app, task = null) {
     descGroup.appendChild(descInput);
     form.appendChild(descGroup);
 
-    // 4. SECCIÓN DE COLORES (Orden: Lista -> Picker)
     const colorSection = document.createElement('div');
     colorSection.className = 'task-color-section';
 
@@ -89,7 +85,6 @@ export function showTaskForm(app, task = null) {
     colorSection.appendChild(pickerWrapper);
     form.appendChild(colorSection);
 
-    // ⬇⬇⬇ CLAVE: Función que solo actualiza la lista, sin recrear todo el formulario ⬇⬇⬇
     function renderColorList() {
         colorsList.innerHTML = '';
         const customColors = loadCustomColors();
@@ -103,7 +98,7 @@ export function showTaskForm(app, task = null) {
             
             colorItem.addEventListener('click', () => {
                 colorInput.value = color;
-                renderColorList(); // Solo actualizamos la lista visualmente
+                renderColorList();
             });
 
             const removeBtn = document.createElement('span');
@@ -114,9 +109,9 @@ export function showTaskForm(app, task = null) {
                 e.stopPropagation();
                 removeCustomColor(color);
                 if (colorInput.value.toLowerCase() === color.toLowerCase()) {
-                    colorInput.value = '#ef4444'; // Volver al color por defecto
+                    colorInput.value = '#ef4444';
                 }
-                renderColorList(); // Solo actualizamos la lista visualmente
+                renderColorList();
             });
             
             colorItem.appendChild(removeBtn);
@@ -124,23 +119,18 @@ export function showTaskForm(app, task = null) {
         });
     }
 
-    // Renderizamos la lista inicialmente
     renderColorList();
 
-    // Cuando se añade un color nuevo desde el picker
     colorInput.addEventListener('change', (e) => {
         const newColor = e.target.value.toLowerCase();
-        addCustomColor(newColor); // utils.js ya limita a 12
-        renderColorList(); // Solo actualizamos la lista visualmente
+        addCustomColor(newColor);
+        renderColorList();
     });
-    // ⬆⬆⬇ FIN DE LA OPTIMIZACIÓN ⬆⬆⬇
 
-    // 5. Separador horizontal
     const separator = document.createElement('div');
     separator.className = 'task-form-separator';
     form.appendChild(separator);
 
-    // 6. Selector de Prioridad
     const priorityGroup = document.createElement('div');
     priorityGroup.className = 'form-group';
     const priorityLabel = document.createElement('label');
@@ -148,7 +138,7 @@ export function showTaskForm(app, task = null) {
     
     const priorityWrapper = document.createElement('div');
     priorityWrapper.className = 'priority-selector';
-    priorityWrapper.dataset.priority = currentPriority; // Guardamos el valor seleccionado
+    priorityWrapper.dataset.priority = currentPriority;
     
     ['baja', 'normal', 'alta'].forEach(p => {
         const btn = document.createElement('button');
@@ -156,7 +146,6 @@ export function showTaskForm(app, task = null) {
         btn.className = `priority-btn ${p} ${currentPriority === p ? 'active' : ''}`;
         btn.textContent = p.charAt(0).toUpperCase() + p.slice(1);
         btn.addEventListener('click', () => {
-            // Actualizamos visualmente los botones sin recrear todo el formulario
             priorityWrapper.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             priorityWrapper.dataset.priority = p;
@@ -168,7 +157,6 @@ export function showTaskForm(app, task = null) {
     priorityGroup.appendChild(priorityWrapper);
     form.appendChild(priorityGroup);
 
-    // 7. Botones de acción (Guardar / Cancelar)
     const actions = document.createElement('div');
     actions.className = 'form-actions';
     
@@ -341,7 +329,7 @@ export function showDayTasks(app, dateStr) {
 // MODAL: INFORMACIÓN DE TAREA ÚNICA (vista plana)
 // ═══════════════════════════════════════════════════════════════
 
-export function showTaskProgress(app, taskId) {
+export function showTaskProgress(app, taskId, returnCallback = null) {
     const task = app.tasks.find(t => t.id === taskId);
     if (!task) return;
 
@@ -352,36 +340,259 @@ export function showTaskProgress(app, taskId) {
     const item = buildProgressItem(app, task, true);
     list.appendChild(item);
 
+    // ⬇⬇⬇ NUEVO: Si hay callback de retorno, registrarlo para ejecutar al cerrar ⬇⬇⬇
+    if (returnCallback) {
+        const modal = document.getElementById('progressModal');
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'class') {
+                    if (!modal.classList.contains('active')) {
+                        observer.disconnect();
+                        returnCallback();
+                    }
+                }
+            });
+        });
+        observer.observe(modal, { attributes: true });
+    }
+    // ⬆⬆⬆ FIN ⬆⬆⬆
+
     app.openModal('progressModal');
 }
 
 // ═══════════════════════════════════════════════════════════════
-// MODAL: PROGRESO GENERAL (acordeón con todas las tareas)
+// MODAL: PROGRESO GENERAL (Rediseñado con nuevo layout)
 // ═══════════════════════════════════════════════════════════════
 
 export function showAllProgress(app) {
-    document.getElementById('progressModalTitle').textContent = 'Progreso de todas las tareas';
-    const list = document.getElementById('progressList');
-    list.innerHTML = '';
+    document.getElementById('progressModalTitle').textContent = 'Progreso General';
+    const container = document.getElementById('progressList');
+    container.innerHTML = '';
 
     if (app.tasks.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'progress-no-tasks';
         empty.textContent = 'No hay tareas creadas';
-        list.appendChild(empty);
-    } else {
-        const sortedTasks = sortTasksByPriority([...app.tasks]);
-        sortedTasks.forEach(task => {
-            const item = buildProgressItem(app, task, false);
-            list.appendChild(item);
+        container.appendChild(empty);
+        app.openModal('progressModal');
+        return;
+    }
+
+    const todayDate = new Date();
+    todayDate.setHours(0, 0, 0, 0);
+
+    let totalTasks = app.tasks.length;
+    let completedTasks = 0;
+    let pendingTasks = 0;
+    let expiredTasks = 0;
+
+    const tasksWithStats = app.tasks.map(task => {
+        const total = task.dates.length;
+        const completed = task.completedDates ? task.completedDates.length : 0;
+        
+        let pending = 0;
+        let expired = 0;
+        
+        task.dates.forEach(dateStr => {
+            const d = new Date(dateStr + 'T00:00:00');
+            const isCompleted = task.completedDates && task.completedDates.includes(dateStr);
+            if (isCompleted) return;
+            
+            if (d < todayDate) expired++;
+            else pending++;
+        });
+
+        if (total > 0 && completed === total) completedTasks++;
+        if (pending > 0) pendingTasks++;
+        if (expired > 0) expiredTasks++;
+
+        return { ...task, total, completed, pending, expired };
+    });
+
+    // 1. Resumen Estadístico
+    const statsSection = document.createElement('div');
+    statsSection.className = 'global-stats-grid';
+    
+    const statsData = [
+        { label: 'Total de tareas', value: totalTasks, cls: 'neutral' },
+        { label: 'Completadas', value: completedTasks, cls: 'completed' },
+        { label: 'Con pendientes', value: pendingTasks, cls: 'pending' },
+        { label: 'Con caducados', value: expiredTasks, cls: 'expired' }
+    ];
+
+    statsData.forEach(stat => {
+        const card = document.createElement('div');
+        card.className = `global-stat-card ${stat.cls}`;
+        card.innerHTML = `
+            <div class="stat-value">${stat.value}</div>
+            <div class="stat-label">${stat.label}</div>
+        `;
+        statsSection.appendChild(card);
+    });
+    container.appendChild(statsSection);
+
+    // Línea horizontal debajo de los cuadros
+    const topSeparator = document.createElement('div');
+    topSeparator.className = 'progress-section-separator';
+    container.appendChild(topSeparator);
+
+    // ⬇⬇⬇ CAMBIO: Selector de ordenación AHORA VA ENCIMA DE LA LISTA ⬇⬇⬇
+    const sortRow = document.createElement('div');
+    sortRow.className = 'progress-sort-row';
+    
+    const sortLabel = document.createElement('span');
+    sortLabel.className = 'progress-sort-label';
+    sortLabel.textContent = 'Ordenar por:';
+    sortRow.appendChild(sortLabel);
+
+    const sortSelect = document.createElement('select');
+    sortSelect.className = 'progress-sort-select';
+    let currentSort = 'name';
+    
+    const sortOptions = [
+        { value: 'name', label: 'Nombre (A-Z)' },
+        { value: 'progress-asc', label: 'Progreso (menor a mayor)' },
+        { value: 'progress-desc', label: 'Progreso (mayor a menor)' },
+        { value: 'most-pending', label: 'Más pendientes' },
+        { value: 'most-expired', label: 'Más caducados' }
+    ];
+
+    sortOptions.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.label;
+        sortSelect.appendChild(option);
+    });
+
+    sortRow.appendChild(sortSelect);
+    container.appendChild(sortRow);
+    // ⬆⬆⬆ FIN ⬆⬆⬆
+
+    // 2. Lista de Tareas
+    const listSection = document.createElement('div');
+    listSection.className = 'compact-tasks-list';
+    container.appendChild(listSection);
+
+    // Línea separadora antes de los filtros
+    const bottomSeparator = document.createElement('div');
+    bottomSeparator.className = 'progress-section-separator';
+    container.appendChild(bottomSeparator);
+
+    // 3. Filtros (AHORA OCUPAN TODO EL ANCHO)
+    const filtersDiv = document.createElement('div');
+    filtersDiv.className = 'progress-filters-full';
+    const filterOptions = [
+        { id: 'all', label: 'Todas' },
+        { id: 'completed', label: 'Completadas' },
+        { id: 'pending', label: 'Con pendientes' },
+        { id: 'expired', label: 'Con caducados' },
+        { id: 'no-assignments', label: 'Sin asignaciones' }
+    ];
+
+    let currentFilter = 'all';
+
+    filterOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = `filter-btn-full ${opt.id === currentFilter ? 'active' : ''}`;
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+            currentFilter = opt.id;
+            filtersDiv.querySelectorAll('.filter-btn-full').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTaskList();
+        });
+        filtersDiv.appendChild(btn);
+    });
+
+    container.appendChild(filtersDiv);
+
+    // Función de renderizado de la lista
+    function renderTaskList() {
+        listSection.innerHTML = '';
+        
+        let filtered = tasksWithStats.filter(t => {
+            if (currentFilter === 'all') return true;
+            if (currentFilter === 'completed') return t.total > 0 && t.completed === t.total;
+            if (currentFilter === 'pending') return t.pending > 0;
+            if (currentFilter === 'expired') return t.expired > 0;
+            if (currentFilter === 'no-assignments') return t.total === 0;
+            return true;
+        });
+
+        filtered.sort((a, b) => {
+            const progA = a.total > 0 ? (a.completed / a.total) : 0;
+            const progB = b.total > 0 ? (b.completed / b.total) : 0;
+
+            if (currentSort === 'name') return a.name.localeCompare(b.name);
+            if (currentSort === 'progress-asc') return progA - progB;
+            if (currentSort === 'progress-desc') return progB - progA;
+            if (currentSort === 'most-pending') return b.pending - a.pending;
+            if (currentSort === 'most-expired') return b.expired - a.expired;
+            return 0;
+        });
+
+        if (filtered.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'progress-no-tasks';
+            empty.textContent = 'No hay tareas que coincidan con este filtro';
+            empty.style.padding = '20px';
+            listSection.appendChild(empty);
+            return;
+        }
+
+        filtered.forEach(task => {
+            listSection.appendChild(buildCompactTaskCard(app, task));
         });
     }
 
+    sortSelect.addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        renderTaskList();
+    });
+
+    renderTaskList();
     app.openModal('progressModal');
 }
 
 // ═══════════════════════════════════════════════════════════════
-// CONSTRUCCIÓN DE ITEM DE PROGRESO
+// TARJETA COMPACTA DE TAREA
+// ═══════════════════════════════════════════════════════════════
+
+function buildCompactTaskCard(app, taskData) {
+    const card = document.createElement('div');
+    card.className = 'compact-task-card';
+    card.style.borderLeftColor = taskData.color;
+    card.style.setProperty('--task-color', taskData.color);
+
+    const percentage = taskData.total > 0 ? Math.round((taskData.completed / taskData.total) * 100) : 0;
+    const progressText = taskData.total === 0 ? 'Sin asignaciones' : `${percentage}%`;
+    const barWidth = taskData.total > 0 ? percentage : 0;
+
+    card.innerHTML = `
+        <div class="compact-card-header">
+            <div class="compact-card-color" style="background: ${taskData.color}"></div>
+            <div class="compact-card-name" title="${taskData.name}">${taskData.name}</div>
+            <div class="compact-card-percent">${progressText}</div>
+        </div>
+        <div class="compact-card-progress">
+            <div class="compact-card-bar" style="width: ${barWidth}%; background: ${taskData.color}"></div>
+        </div>
+        <div class="compact-card-stats">
+            <span class="stat-completed">✓ ${taskData.completed}/${taskData.total} compl.</span>
+            ${taskData.pending > 0 ? `<span class="stat-pending">○ ${taskData.pending} pend.</span>` : ''}
+            ${taskData.expired > 0 ? `<span class="stat-expired">⚠ ${taskData.expired} cad.</span>` : ''}
+        </div>
+    `;
+
+    // ⬇⬇⬇ CAMBIO: Pasar callback para volver a la vista general al cerrar ⬇⬇⬇
+    card.addEventListener('click', () => showTaskProgress(app, taskData.id, () => showAllProgress(app)));
+    // ⬆⬆⬆ FIN ⬆⬆⬆
+    
+    return card;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CONSTRUCCIÓN DE ITEM DE PROGRESO (Vista individual plana)
 // ═══════════════════════════════════════════════════════════════
 
 function buildProgressItem(app, task, flat = false) {
@@ -531,11 +742,7 @@ function buildProgressItem(app, task, flat = false) {
     daysTitle.className = 'progress-days-title';
     daysTitle.textContent = '📋 Días asignados';
     daysHeader.appendChild(daysTitle);
-    const daysToggle = document.createElement('span');
-    daysToggle.className = 'progress-days-toggle';
-    daysToggle.textContent = '▼';
-    daysHeader.appendChild(daysToggle);
-    daysHeader.addEventListener('click', () => daysSection.classList.toggle('collapsed'));
+    
     daysSection.appendChild(daysHeader);
 
     const daysList = document.createElement('div');
@@ -613,7 +820,7 @@ function buildProgressItem(app, task, flat = false) {
     daysSection.appendChild(daysList);
 
     const row1 = document.createElement('div');
-    row1.className = 'progress-info-row';
+    row1.className = 'progress-info-row has-filters';
     
     const cardsRow1 = [
         { label: 'Completados', value: completedDays, cls: 'completed', filter: 'completed' },
@@ -621,11 +828,11 @@ function buildProgressItem(app, task, flat = false) {
         { label: 'Caducados', value: expiredDays, cls: 'expired', filter: 'expired' }
     ];
     
-    const activeFilters = new Set();
+    const activeFilters = new Set(['completed', 'pending', 'expired']);
     
     cardsRow1.forEach(card => {
         const cardEl = document.createElement('div');
-        cardEl.className = 'progress-info-card filterable';
+        cardEl.className = 'progress-info-card filterable active';
         cardEl.innerHTML = `<span class="progress-info-card-label">${card.label}</span><span class="progress-info-card-value ${card.cls}">${card.value}</span>`;
         
         cardEl.addEventListener('click', () => {
@@ -648,8 +855,14 @@ function buildProgressItem(app, task, flat = false) {
         
         row1.appendChild(cardEl);
     });
-
+    
     contentInner.appendChild(row1);
+    
+    const filterHint = document.createElement('div');
+    filterHint.className = 'progress-filter-hint';
+    filterHint.textContent = 'Haz clic en los cuadros para filtrar los días mostrados';
+    contentInner.appendChild(filterHint);
+    
     contentInner.appendChild(daysSection);
     content.appendChild(contentInner);
     item.appendChild(content);
@@ -666,7 +879,7 @@ function filterDaysList(daysList, activeFilters) {
     dayItems.forEach(item => {
         const status = item.dataset.status;
         if (activeFilters.size === 0) {
-            item.style.display = 'flex';
+            item.style.display = 'none';
         } else if (activeFilters.has(status)) {
             item.style.display = 'flex';
         } else {
