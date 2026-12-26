@@ -37,6 +37,7 @@
 
 .modal-small { max-width: 450px; }
 .modal-large { max-width: 700px; }
+.modal-medium { max-width: 600px; }
 
 .modal-header {
     padding: 10px 16px; 
@@ -107,12 +108,9 @@
     box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   MODAL ESTILIZADO (Crear / Editar / Día)
-   ═══════════════════════════════════════════════════════════════ */
-
 .task-form-modal { max-width: 480px; }
 .task-form-modal.modal-large { max-width: 700px; }
+.task-form-modal.modal-medium { max-width: 600px; }
 
 .task-form-modal .modal-header-styled {
     padding: 10px 18px;
@@ -214,10 +212,6 @@
     gap: 10px;
     margin-top: 8px;
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   COLOR PICKER
-   ═══════════════════════════════════════════════════════════════ */
 
 .color-picker-enhanced { display: flex; flex-direction: column; gap: 12px; }
 
@@ -383,10 +377,6 @@
 .color-input-circle::-webkit-color-swatch { border: none; border-radius: 50%; }
 .color-input-circle::-moz-color-swatch { border: none; border-radius: 50%; }
 
-/* ═══════════════════════════════════════════════════════════════
-   SELECTOR DE PRIORIDAD
-   ═══════════════════════════════════════════════════════════════ */
-
 .priority-selector {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -441,10 +431,6 @@
 .priority-icon { font-size: 18px; line-height: 1; }
 .priority-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
 
-/* ═══════════════════════════════════════════════════════════════
-   MODAL BACKUP & AYUDA
-   ═══════════════════════════════════════════════════════════════ */
-
 .backup-section, .help-section {
     margin-bottom: 18px;
     padding-bottom: 14px;
@@ -471,10 +457,6 @@
 }
 
 .help-section strong { color: var(--text); font-weight: 600; }
-
-/* ═══════════════════════════════════════════════════════════════
-   BOTONES GENÉRICOS
-   ═══════════════════════════════════════════════════════════════ */
 
 .btn-ghost {
     background: transparent;
@@ -510,10 +492,6 @@
     box-shadow: 0 4px 8px rgba(var(--primary-rgb), 0.3);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════════════════ */
-
 @media (max-width: 1200px) {
     .color-presets, .color-custom-list { grid-template-columns: repeat(6, 1fr); }
     .progress-info-grid { grid-template-columns: repeat(3, 1fr); }
@@ -529,23 +507,264 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   MODAL EXPORTAR IMAGEN (NUEVO)
+   MODAL EXPORTAR IMAGEN (Layout horizontal)
    ═══════════════════════════════════════════════════════════════ */
 
-.modal-medium {
-    max-width: 600px;
+.export-modal-wide {
+    max-width: 950px;
+    width: 95vw;
+}
+
+.task-form-modal.export-modal-wide {
+    max-width: 950px;
 }
 
 .export-modal-body {
+    padding: 20px 24px 8px;
+}
+
+.export-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.export-options-column {
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.export-options-column::-webkit-scrollbar {
+    width: 5px;
+}
+
+.export-options-column::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 3px;
+    opacity: 0.5;
+}
+
+.export-options {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.export-option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.export-option-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.export-option-pills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.export-pill {
+    flex: 1;
+    min-width: 60px;
+    padding: 5px 8px;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-light);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: center;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.export-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.export-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.export-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.export-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text);
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.export-checkbox:hover {
+    border-color: var(--primary);
+}
+
+.export-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin: 0;
+}
+
+.export-checkbox span {
+    flex: 1;
+    font-weight: 500;
+}
+
+.export-title-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 2px;
+}
+
+.export-title-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+}
+
+.export-title-input::placeholder {
+    color: var(--text-light);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.export-title-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg);
+}
+
+.export-icon-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.export-icon-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.export-icon-list {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.export-icon-btn {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    padding: 0;
+}
+
+.export-icon-btn:hover {
+    border-color: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.export-icon-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.export-folder-selection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.export-folder-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.export-folder-info .folder-icon {
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.export-folder-info span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.export-preview-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .export-preview-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -553,6 +772,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: aspect-ratio 0.3s ease;
+}
+
+.export-preview-container.vertical {
+    aspect-ratio: 10 / 16;
+    max-height: 380px;
+    margin: 0 auto;
+    width: auto;
 }
 
 .export-preview-image {
@@ -564,44 +791,59 @@
 
 .export-loading {
     position: absolute;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-light);
     font-weight: 500;
     text-align: center;
     padding: 20px;
 }
 
-.export-info {
+.export-preview-info {
+    display: flex;
+    gap: 10px;
+}
+
+.export-info-item {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-.export-info-text {
-    font-size: 14px;
-    color: var(--text);
-    margin: 0;
-    line-height: 1.5;
-}
-
-.export-folder-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
+    gap: 2px;
+    padding: 8px 12px;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 13px;
-    color: var(--text-light);
-    transition: all 0.2s;
+    border-radius: 7px;
 }
 
-.export-folder-info .folder-icon {
-    font-size: 16px;
+.export-info-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.export-info-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+}
+
+.export-save-btn {
+    width: 100%;
+    justify-content: center;
 }
 
 #exportSaveBtn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+    .export-layout {
+        grid-template-columns: 1fr;
+    }
+    .export-options-column {
+        max-height: none;
+    }
 }

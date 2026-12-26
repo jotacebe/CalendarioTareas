@@ -35,7 +35,8 @@ import { updateStatusBar } from './renderers/statusbar.js';
 import { showDayTasks, showTaskProgress, showAllProgress } from './renderers/modals.js';
 
 import {
-    exportCalendarImage,
+    openExportModal, // <-- CAMBIO 1: Añadido al import
+   // exportCalendarImage,
     exportToJson,
     importFromJson,
     showExportNotification
@@ -99,6 +100,7 @@ export class CalendarApp {
     showTaskProgress(taskId) { showTaskProgress(this, taskId); }
     showAllProgress() { showAllProgress(this); }
     
+    openExportModal() { openExportModal(this); } // <-- CAMBIO 2: Wrapper añadido
     exportCalendarImage() { exportCalendarImage(this); }
     exportToJsonData() { exportToJson(this); }
     importFromJsonData(file) { importFromJson(this, file); }
@@ -110,7 +112,6 @@ export class CalendarApp {
         if (!container) return;
         
         container.innerHTML = '';
-        
         const customColors = loadCustomColors();
         if (customColors.length === 0) return;
         
@@ -144,7 +145,6 @@ export class CalendarApp {
                 input.value = color;
                 this.updateColorSelection(modalId, color);
             });
-            
             container.appendChild(swatch);
         });
     }
@@ -197,7 +197,6 @@ export class CalendarApp {
             body.classList.remove('sidebar-visible');
             if (toggleBtn) toggleBtn.classList.remove('sidebar-active');
         }
-        
         setTimeout(() => this.recalculateDayAspectRatio(), 350);
         updateStatusBar(this);
     }
@@ -222,21 +221,16 @@ export class CalendarApp {
 
     async restoreDirHandleAndSet() {
         const handle = await restoreDirHandle();
-        if (handle) {
-            this.dirHandle = handle;
-        }
+        if (handle) this.dirHandle = handle;
     }
 
     recalculateDayAspectRatio() {
         const calendar = document.getElementById('calendar');
         if (!calendar) return;
-
         void calendar.offsetWidth;
-
         const calendarRect = calendar.getBoundingClientRect();
         const availableWidth = calendarRect.width;
         const availableHeight = calendarRect.height;
-
         if (availableWidth <= 0 || availableHeight <= 0) return;
 
         const firstMonth = calendar.querySelector('.month');
@@ -244,36 +238,28 @@ export class CalendarApp {
         if (firstMonth) {
             const header = firstMonth.querySelector('.month-header');
             const weekdays = firstMonth.querySelector('.weekdays');
-            if (header && weekdays) {
-                headerHeight = header.offsetHeight + 6 + weekdays.offsetHeight + 2;
-            }
+            if (header && weekdays) headerHeight = header.offsetHeight + 6 + weekdays.offsetHeight + 2;
         }
 
         const gapCalendar = 8;
         const monthWidth = (availableWidth - gapCalendar * 3) / 4;
         const monthHeight = (availableHeight - gapCalendar * 2) / 3;
-
         const monthPadding = 6;
         const gapDays = 8;
-
         const availableDaysWidth = monthWidth - (monthPadding * 2);
         const availableDaysHeight = monthHeight - monthPadding - headerHeight - monthPadding;
-
         const dayWidth = (availableDaysWidth - gapDays * 6) / 7;
         const dayHeight = (availableDaysHeight - gapDays * 5) / 6;
-
         if (dayWidth <= 0 || dayHeight <= 0) return;
 
         const safeDayHeight = dayHeight * 0.95;
         const safeAspectRatio = dayWidth / safeDayHeight;
-
         document.documentElement.style.setProperty('--day-aspect-ratio', `${safeAspectRatio} / 1`);
     }
 
     setupPrioritySelector(containerId, onSelect) {
         const container = document.getElementById(containerId);
         const buttons = container.querySelectorAll('.priority-btn');
-        
         buttons.forEach(btn => {
             btn.addEventListener('click', () => {
                 buttons.forEach(b => b.classList.remove('active'));
@@ -286,45 +272,31 @@ export class CalendarApp {
     setPriorityButtons(containerId, priority) {
         const container = document.getElementById(containerId);
         const buttons = container.querySelectorAll('.priority-btn');
-        buttons.forEach(b => {
-            b.classList.toggle('active', b.dataset.priority === priority);
-        });
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.priority === priority));
     }
 
     updateColorInfo(modalId, color) {
         const previewId = modalId === 'taskModal' ? 'colorPreview' : 'editColorPreview';
         const valueId = modalId === 'taskModal' ? 'colorValue' : 'editColorValue';
-        
         const preview = document.getElementById(previewId);
         const value = document.getElementById(valueId);
-        
         if (preview) preview.style.background = color;
         if (value) value.textContent = color.toUpperCase();
     }
 
     updateColorSelection(modalId, color) {
-        const allCircles = document.querySelectorAll(
-            `#${modalId} .color-preset, #${modalId} .color-preset-edit, #${modalId} .color-input-circle, #${modalId} .color-custom-swatch`
-        );
+        const allCircles = document.querySelectorAll(`#${modalId} .color-preset, #${modalId} .color-preset-edit, #${modalId} .color-input-circle, #${modalId} .color-custom-swatch`);
         allCircles.forEach(c => c.classList.remove('selected'));
         
-        const matchingPreset = document.querySelector(
-            `#${modalId} .color-preset[data-color="${color}"], #${modalId} .color-preset-edit[data-color="${color}"]`
-        );
+        const matchingPreset = document.querySelector(`#${modalId} .color-preset[data-color="${color}"], #${modalId} .color-preset-edit[data-color="${color}"]`);
+        const matchingCustom = document.querySelector(`#${modalId} .color-custom-swatch[data-color="${color}"]`);
         
-        const matchingCustom = document.querySelector(
-            `#${modalId} .color-custom-swatch[data-color="${color}"]`
-        );
-        
-        if (matchingPreset) {
-            matchingPreset.classList.add('selected');
-        } else if (matchingCustom) {
-            matchingCustom.classList.add('selected');
-        } else {
+        if (matchingPreset) matchingPreset.classList.add('selected');
+        else if (matchingCustom) matchingCustom.classList.add('selected');
+        else {
             const input = document.querySelector(`#${modalId} .color-input-circle`);
             if (input) input.classList.add('selected');
         }
-        
         this.updateColorInfo(modalId, color);
     }
 
@@ -343,34 +315,19 @@ export class CalendarApp {
         const name = document.getElementById('taskName').value.trim();
         const description = document.getElementById('taskDescription').value.trim();
         const color = document.getElementById('taskColor').value;
+        if (!name) { alert('Introduce un nombre para la tarea.'); return; }
 
-        if (!name) {
-            alert('Introduce un nombre para la tarea.');
-            return;
-        }
-
-        const task = {
-            id: Date.now(),
-            name,
-            description,
-            color,
-            priority: this.selectedPriority,
-            dates: [],
-            completedDates: []
-        };
-
+        const task = { id: Date.now(), name, description, color, priority: this.selectedPriority, dates: [], completedDates: [] };
         this.tasks.push(task);
         saveToStorage('calendar_tasks', this.tasks);
         this.closeModal('taskModal');
         this.renderTasksSidebar();
-        
         this.setActiveTask(task.id);
     }
 
     openEditTaskModal(taskId) {
         const task = this.tasks.find(t => t.id === taskId);
         if (!task) return;
-
         this.editingTaskId = taskId;
         document.getElementById('editTaskName').value = task.name;
         document.getElementById('editTaskDescription').value = task.description || '';
@@ -385,234 +342,103 @@ export class CalendarApp {
         const name = document.getElementById('editTaskName').value.trim();
         const description = document.getElementById('editTaskDescription').value.trim();
         const color = document.getElementById('editTaskColor').value;
-
-        if (!name) {
-            alert('El nombre no puede estar vacío.');
-            return;
-        }
+        if (!name) { alert('El nombre no puede estar vacío.'); return; }
 
         const task = this.tasks.find(t => t.id === this.editingTaskId);
         if (!task) return;
-
-        task.name = name;
-        task.description = description;
-        task.color = color;
-        task.priority = this.editSelectedPriority;
+        task.name = name; task.description = description; task.color = color; task.priority = this.editSelectedPriority;
         saveToStorage('calendar_tasks', this.tasks);
-
         this.closeModal('editTaskModal');
         this.renderTasksSidebar();
         this.renderCalendar();
     }
 
-    toggleMenu() {
-        const dropdown = document.getElementById('menuDropdown');
-        dropdown.classList.toggle('open');
-    }
-
-    closeMenu() {
-        const dropdown = document.getElementById('menuDropdown');
-        dropdown.classList.remove('open');
-    }
+    toggleMenu() { document.getElementById('menuDropdown').classList.toggle('open'); }
+    closeMenu() { document.getElementById('menuDropdown').classList.remove('open'); }
 
     handleMenuAction(action) {
         this.closeMenu();
         switch (action) {
-            case 'allprogress':
-                this.showAllProgress();
-                break;
-            case 'holiday':
-                this.toggleHolidayMode();
-                break;
-            case 'export':
-                this.exportCalendarImage();
-                break;
-            case 'backup':
-                this.openModal('backupModal');
-                break;
-            case 'help':
-                this.openModal('helpModal');
-                break;
+            case 'allprogress': this.showAllProgress(); break;
+            case 'holiday': this.toggleHolidayMode(); break;
+            case 'export': this.openExportModal(); break; // <-- CAMBIO 3: Llama al nuevo modal
+            case 'backup': this.openModal('backupModal'); break;
+            case 'help': this.openModal('helpModal'); break;
         }
     }
 
-    openModal(modalId) {
-        document.getElementById(modalId).classList.add('active');
-    }
-
-    closeModal(modalId) {
-        document.getElementById(modalId).classList.remove('active');
-    }
+    openModal(modalId) { document.getElementById(modalId).classList.add('active'); }
+    closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
 
     setupEventListeners() {
-        document.getElementById('prevYear').addEventListener('click', () => {
-            this.currentYear--;
-            this.updateYearDisplay();
-            this.renderCalendar();
-        });
-
-        document.getElementById('nextYear').addEventListener('click', () => {
-            this.currentYear++;
-            this.updateYearDisplay();
-            this.renderCalendar();
-        });
-
-        document.getElementById('newTaskBtn').addEventListener('click', () => {
-            this.openNewTaskModal();
-        });
-
-        document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
-            this.toggleSidebar();
-        });
-
-        document.getElementById('themeToggleBtn').addEventListener('click', () => {
-            this.toggleTheme();
-        });
-
-        document.getElementById('menuToggleBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.toggleMenu();
-        });
+        document.getElementById('prevYear').addEventListener('click', () => { this.currentYear--; this.updateYearDisplay(); this.renderCalendar(); });
+        document.getElementById('nextYear').addEventListener('click', () => { this.currentYear++; this.updateYearDisplay(); this.renderCalendar(); });
+        document.getElementById('newTaskBtn').addEventListener('click', () => { this.openNewTaskModal(); });
+        document.getElementById('sidebarToggleBtn').addEventListener('click', () => { this.toggleSidebar(); });
+        document.getElementById('themeToggleBtn').addEventListener('click', () => { this.toggleTheme(); });
+        document.getElementById('menuToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); this.toggleMenu(); });
 
         document.querySelectorAll('.menu-item').forEach(item => {
-            item.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const action = item.dataset.action;
-                this.handleMenuAction(action);
-            });
+            item.addEventListener('click', (e) => { e.stopPropagation(); this.handleMenuAction(item.dataset.action); });
         });
 
         document.addEventListener('click', (e) => {
-            const menu = document.getElementById('mainMenu');
-            if (!menu.contains(e.target)) {
-                this.closeMenu();
-            }
+            if (!document.getElementById('mainMenu').contains(e.target)) this.closeMenu();
         });
 
         const tasksList = document.getElementById('tasksList');
-        tasksList.addEventListener('click', (e) => {
-            if (e.target === tasksList) {
-                if (this.activeTaskId !== null || this.holidayMode) {
-                    this.clearActiveMode();
-                }
-            }
-        });
+        tasksList.addEventListener('click', (e) => { if (e.target === tasksList && (this.activeTaskId !== null || this.holidayMode)) this.clearActiveMode(); });
         
         const tasksSidebar = document.getElementById('tasksSidebar');
-        tasksSidebar.addEventListener('click', (e) => {
-            if (e.target === tasksSidebar) {
-                if (this.activeTaskId !== null || this.holidayMode) {
-                    this.clearActiveMode();
-                }
-            }
-        });
+        tasksSidebar.addEventListener('click', (e) => { if (e.target === tasksSidebar && (this.activeTaskId !== null || this.holidayMode)) this.clearActiveMode(); });
 
-        document.getElementById('exportJsonBtn').addEventListener('click', () => {
-            this.exportToJsonData();
-        });
-
-        document.getElementById('importJsonBtn').addEventListener('click', () => {
-            document.getElementById('importJsonInput').click();
-        });
-
+        document.getElementById('exportJsonBtn').addEventListener('click', () => { this.exportToJsonData(); });
+        document.getElementById('importJsonBtn').addEventListener('click', () => { document.getElementById('importJsonInput').click(); });
         document.getElementById('importJsonInput').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                this.importFromJsonData(file);
-                e.target.value = '';
-            }
+            if (e.target.files[0]) { this.importFromJsonData(e.target.files[0]); e.target.value = ''; }
         });
 
-        document.querySelectorAll('[data-close]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                this.closeModal(btn.dataset.close);
-            });
-        });
-
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) this.closeModal(modal.id);
-            });
-        });
+        document.querySelectorAll('[data-close]').forEach(btn => { btn.addEventListener('click', () => { this.closeModal(btn.dataset.close); }); });
+        document.querySelectorAll('.modal').forEach(modal => { modal.addEventListener('click', (e) => { if (e.target === modal) this.closeModal(modal.id); }); });
 
         const colorInput = document.getElementById('taskColor');
-        colorInput.addEventListener('input', (e) => {
-            this.updateColorSelection('taskModal', e.target.value);
-        });
-        colorInput.addEventListener('change', (e) => {
-            this.tryAddCustomColor(e.target.value);
-        });
+        colorInput.addEventListener('input', (e) => { this.updateColorSelection('taskModal', e.target.value); });
+        colorInput.addEventListener('change', (e) => { this.tryAddCustomColor(e.target.value); });
         document.querySelectorAll('#taskModal .color-preset').forEach(preset => {
-            preset.addEventListener('click', () => {
-                const color = preset.dataset.color;
-                colorInput.value = color;
-                this.updateColorSelection('taskModal', color);
-            });
+            preset.addEventListener('click', () => { colorInput.value = preset.dataset.color; this.updateColorSelection('taskModal', preset.dataset.color); });
         });
 
         const editColorInput = document.getElementById('editTaskColor');
-        editColorInput.addEventListener('input', (e) => {
-            this.updateColorSelection('editTaskModal', e.target.value);
-        });
-        editColorInput.addEventListener('change', (e) => {
-            this.tryAddCustomColor(e.target.value);
-        });
+        editColorInput.addEventListener('input', (e) => { this.updateColorSelection('editTaskModal', e.target.value); });
+        editColorInput.addEventListener('change', (e) => { this.tryAddCustomColor(e.target.value); });
         document.querySelectorAll('#editTaskModal .color-preset-edit').forEach(preset => {
-            preset.addEventListener('click', () => {
-                const color = preset.dataset.color;
-                editColorInput.value = color;
-                this.updateColorSelection('editTaskModal', color);
-            });
+            preset.addEventListener('click', () => { editColorInput.value = preset.dataset.color; this.updateColorSelection('editTaskModal', preset.dataset.color); });
         });
 
-        this.setupPrioritySelector('taskPriority', (p) => {
-            this.selectedPriority = p;
-        });
-        this.setupPrioritySelector('editTaskPriority', (p) => {
-            this.editSelectedPriority = p;
-        });
+        this.setupPrioritySelector('taskPriority', (p) => { this.selectedPriority = p; });
+        this.setupPrioritySelector('editTaskPriority', (p) => { this.editSelectedPriority = p; });
 
         document.getElementById('saveTaskBtn').addEventListener('click', () => this.saveNewTask());
         document.getElementById('saveEditTaskBtn').addEventListener('click', () => this.saveEditedTask());
-
-        document.getElementById('taskName').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') this.saveNewTask();
-        });
-        document.getElementById('editTaskName').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') this.saveEditedTask();
-        });
+        document.getElementById('taskName').addEventListener('keypress', (e) => { if (e.key === 'Enter') this.saveNewTask(); });
+        document.getElementById('editTaskName').addEventListener('keypress', (e) => { if (e.key === 'Enter') this.saveEditedTask(); });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                const anyModalOpen = document.querySelector('.modal.active');
-                if (!anyModalOpen && (this.activeTaskId !== null || this.holidayMode)) {
-                    this.clearActiveMode();
-                }
+                if (!document.querySelector('.modal.active') && (this.activeTaskId !== null || this.holidayMode)) this.clearActiveMode();
                 this.closeMenu();
             }
         });
 
         document.addEventListener('click', (e) => {
             if (!this.holidayMode) return;
-            const anyModalOpen = document.querySelector('.modal.active');
-            if (anyModalOpen) return;
-            const dayElement = e.target.closest('.day');
-            if (dayElement) return;
-            const calendar = document.querySelector('.calendar-wrapper');
-            if (calendar && calendar.contains(e.target)) return;
-            const header = document.querySelector('header');
-            const sidebar = document.querySelector('.tasks-sidebar');
-            const statusBar = document.querySelector('.status-bar');
-            if (header && header.contains(e.target)) return;
-            if (sidebar && sidebar.contains(e.target)) return;
-            if (statusBar && statusBar.contains(e.target)) return;
+            if (document.querySelector('.modal.active')) return;
+            if (e.target.closest('.day') || document.querySelector('.calendar-wrapper')?.contains(e.target)) return;
+            if (document.querySelector('header')?.contains(e.target) || document.querySelector('.tasks-sidebar')?.contains(e.target) || document.querySelector('.status-bar')?.contains(e.target)) return;
             this.toggleHolidayMode();
         });
 
-        window.addEventListener('resize', () => {
-            this.recalculateDayAspectRatio();
-        });
-        
+        window.addEventListener('resize', () => { this.recalculateDayAspectRatio(); });
         requestAnimationFrame(() => this.recalculateDayAspectRatio());
     }
 }

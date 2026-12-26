@@ -14,9 +14,7 @@
     <div class="app-layout">
         <header>
             <div class="header-left">
-                <button id="sidebarToggleBtn" class="btn-icon" title="Mostrar/Ocultar panel de tareas">
-                    ☰
-                </button>
+                <button id="sidebarToggleBtn" class="btn-icon" title="Mostrar/Ocultar panel de tareas">☰</button>
                 <h1>📅 Calendario</h1>
             </div>
             <div class="header-center">
@@ -28,30 +26,13 @@
             </div>
             <div class="header-right">
                 <div class="menu-container" id="mainMenu">
-                    <button id="menuToggleBtn" class="btn btn-secondary" title="Menú">
-                        ☰ Menú
-                    </button>
+                    <button id="menuToggleBtn" class="btn btn-secondary" title="Menú">☰ Menú</button>
                     <div class="menu-dropdown" id="menuDropdown">
-                        <button class="menu-item" data-action="allprogress">
-                            <span class="menu-icon">📊</span>
-                            <span class="menu-text">Progreso general</span>
-                        </button>
-                        <button class="menu-item" data-action="holiday">
-                            <span class="menu-icon">🎉</span>
-                            <span class="menu-text">Festivos</span>
-                        </button>
-                        <button class="menu-item" data-action="export">
-                            <span class="menu-icon">📷</span>
-                            <span class="menu-text">Exportar imagen</span>
-                        </button>
-                        <button class="menu-item" data-action="backup">
-                            <span class="menu-icon">💾</span>
-                            <span class="menu-text">Copia de seguridad</span>
-                        </button>
-                        <button class="menu-item" data-action="help">
-                            <span class="menu-icon">❓</span>
-                            <span class="menu-text">Ayuda</span>
-                        </button>
+                        <button class="menu-item" data-action="allprogress"><span class="menu-icon">📊</span><span class="menu-text">Progreso general</span></button>
+                        <button class="menu-item" data-action="holiday"><span class="menu-icon">🎉</span><span class="menu-text">Festivos</span></button>
+                        <button class="menu-item" data-action="export"><span class="menu-icon">📷</span><span class="menu-text">Exportar imagen</span></button>
+                        <button class="menu-item" data-action="backup"><span class="menu-icon">💾</span><span class="menu-text">Copia de seguridad</span></button>
+                        <button class="menu-item" data-action="help"><span class="menu-icon">❓</span><span class="menu-text">Ayuda</span></button>
                     </div>
                 </div>
             </div>
@@ -65,32 +46,24 @@
                 </div>
                 <div id="tasksList" class="tasks-list"></div>
             </aside>
-
             <div class="calendar-wrapper">
                 <div id="calendar" class="calendar-grid"></div>
             </div>
         </div>
 
         <div class="status-bar" id="statusBar">
-            <div class="status-bar-left" id="statusBarLeft">
-            </div>
+            <div class="status-bar-left" id="statusBarLeft"></div>
             <div class="status-bar-right" id="statusBarRight">
                 <div id="statusBarModes"></div>
-                <button id="themeToggleBtn" class="status-theme-btn" title="Cambiar tema">
-                    🌓
-                </button>
+                <button id="themeToggleBtn" class="status-theme-btn" title="Cambiar tema">🌓</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL CREAR TAREA -->
     <div id="taskModal" class="modal">
         <div class="modal-content task-form-modal">
             <div class="modal-header modal-header-styled">
-                <div class="modal-header-content">
-                    <span class="modal-icon">🎨</span>
-                    <h2>Nueva Tarea</h2>
-                </div>
+                <div class="modal-header-content"><span class="modal-icon">🎨</span><h2>Nueva Tarea</h2></div>
                 <button class="close-btn" data-close="taskModal">&times;</button>
             </div>
             <div class="modal-body">
@@ -104,7 +77,6 @@
                         <textarea id="taskDescription" placeholder="Detalles adicionales sobre esta tarea..." rows="3" maxlength="100"></textarea>
                     </div>
                 </div>
-
                 <div class="form-section">
                     <div class="form-group">
                         <label>Color</label>
@@ -135,23 +107,13 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="form-section">
                     <div class="form-group">
                         <label>Prioridad</label>
                         <div class="priority-selector" id="taskPriority">
-                            <button type="button" class="priority-btn" data-priority="alta" title="Se pintará primero en los días compartidos">
-                                <span class="priority-icon">🔴</span>
-                                <span class="priority-label">Alta</span>
-                            </button>
-                            <button type="button" class="priority-btn active" data-priority="normal">
-                                <span class="priority-icon">🟡</span>
-                                <span class="priority-label">Normal</span>
-                            </button>
-                            <button type="button" class="priority-btn" data-priority="baja" title="Se pintará después en los días compartidos">
-                                <span class="priority-icon">🟢</span>
-                                <span class="priority-label">Baja</span>
-                            </button>
+                            <button type="button" class="priority-btn" data-priority="alta"><span class="priority-icon">🔴</span><span class="priority-label">Alta</span></button>
+                            <button type="button" class="priority-btn active" data-priority="normal"><span class="priority-icon">🟡</span><span class="priority-label">Normal</span></button>
+                            <button type="button" class="priority-btn" data-priority="baja"><span class="priority-icon">🟢</span><span class="priority-label">Baja</span></button>
                         </div>
                     </div>
                 </div>
@@ -163,14 +125,10 @@
         </div>
     </div>
 
-    <!-- MODAL EDITAR TAREA -->
     <div id="editTaskModal" class="modal">
         <div class="modal-content task-form-modal">
             <div class="modal-header modal-header-styled">
-                <div class="modal-header-content">
-                    <span class="modal-icon">✏️</span>
-                    <h2>Editar Tarea</h2>
-                </div>
+                <div class="modal-header-content"><span class="modal-icon">✏️</span><h2>Editar Tarea</h2></div>
                 <button class="close-btn" data-close="editTaskModal">&times;</button>
             </div>
             <div class="modal-body">
@@ -184,7 +142,6 @@
                         <textarea id="editTaskDescription" rows="3" maxlength="100"></textarea>
                     </div>
                 </div>
-
                 <div class="form-section">
                     <div class="form-group">
                         <label>Color</label>
@@ -215,23 +172,13 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="form-section">
                     <div class="form-group">
                         <label>Prioridad</label>
                         <div class="priority-selector" id="editTaskPriority">
-                            <button type="button" class="priority-btn" data-priority="alta">
-                                <span class="priority-icon">🔴</span>
-                                <span class="priority-label">Alta</span>
-                            </button>
-                            <button type="button" class="priority-btn active" data-priority="normal">
-                                <span class="priority-icon">🟡</span>
-                                <span class="priority-label">Normal</span>
-                            </button>
-                            <button type="button" class="priority-btn" data-priority="baja">
-                                <span class="priority-icon">🟢</span>
-                                <span class="priority-label">Baja</span>
-                            </button>
+                            <button type="button" class="priority-btn" data-priority="alta"><span class="priority-icon">🔴</span><span class="priority-label">Alta</span></button>
+                            <button type="button" class="priority-btn active" data-priority="normal"><span class="priority-icon">🟡</span><span class="priority-label">Normal</span></button>
+                            <button type="button" class="priority-btn" data-priority="baja"><span class="priority-icon">🟢</span><span class="priority-label">Baja</span></button>
                         </div>
                     </div>
                 </div>
@@ -243,41 +190,25 @@
         </div>
     </div>
 
-    <!-- MODAL TAREAS DEL DÍA -->
     <div id="dayTasksModal" class="modal">
         <div class="modal-content task-form-modal">
             <div class="modal-header modal-header-styled">
-                <div class="modal-header-content">
-                    <span class="modal-icon">📅</span>
-                    <h2 id="dayTasksTitle">Tareas del día</h2>
-                </div>
+                <div class="modal-header-content"><span class="modal-icon">📅</span><h2 id="dayTasksTitle">Tareas del día</h2></div>
                 <button class="close-btn" data-close="dayTasksModal">&times;</button>
             </div>
-            <div class="modal-body">
-                <div id="dayTasksList" class="day-tasks-list"></div>
-            </div>
-            <div class="modal-footer modal-footer-styled">
-                <button class="btn btn-ghost" data-close="dayTasksModal">Cerrar</button>
-            </div>
+            <div class="modal-body"><div id="dayTasksList" class="day-tasks-list"></div></div>
+            <div class="modal-footer modal-footer-styled"><button class="btn btn-ghost" data-close="dayTasksModal">Cerrar</button></div>
         </div>
     </div>
 
-    <!-- MODAL PROGRESO -->
     <div id="progressModal" class="modal">
         <div class="modal-content task-form-modal modal-large">
             <div class="modal-header modal-header-styled">
-                <div class="modal-header-content">
-                    <span class="modal-icon">📊</span>
-                    <h2 id="progressModalTitle">Progreso</h2>
-                </div>
+                <div class="modal-header-content"><span class="modal-icon">📊</span><h2 id="progressModalTitle">Progreso</h2></div>
                 <button class="close-btn" data-close="progressModal">&times;</button>
             </div>
-            <div class="modal-body">
-                <div id="progressList" class="progress-list"></div>
-            </div>
-            <div class="modal-footer modal-footer-styled">
-                <button class="btn btn-ghost" data-close="progressModal">Cerrar</button>
-            </div>
+            <div class="modal-body"><div id="progressList" class="progress-list"></div></div>
+            <div class="modal-footer modal-footer-styled"><button class="btn btn-ghost" data-close="progressModal">Cerrar</button></div>
         </div>
     </div>
 
@@ -310,61 +241,25 @@
                 <button class="close-btn" data-close="helpModal">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="help-section">
-                    <h3>☰ Panel de tareas</h3>
-                    <p>Pulsa el botón <strong>☰</strong> en la esquina superior izquierda para mostrar u ocultar el panel lateral de tareas.</p>
-                </div>
-                <div class="help-section">
-                    <h3>🎨 Crear y pintar tareas</h3>
-                    <p>Pulsa <strong>"+ Nueva"</strong> para crear una tarea con nombre, descripción, color y prioridad. Una vez creada, haz <strong>click en la tarjeta</strong> para activar el modo pintura y asignarla a los días del calendario.</p>
-                </div>
-                <div class="help-section">
-                    <h3>⚡ Cambiar prioridad rápidamente</h3>
-                    <p>Haz <strong>click directamente sobre el indicador de prioridad</strong> en la tarjeta de la tarea para ciclar entre los tres niveles (Baja → Normal → Alta).</p>
-                </div>
-                <div class="help-section">
-                    <h3>⚡ Prioridades</h3>
-                    <p>Cada tarea tiene una prioridad: <strong>Alta</strong>, <strong>Normal</strong> o <strong>Baja</strong>. Cuando un día tiene varias tareas, la tarea con <strong>mayor prioridad ocupa la franja izquierda</strong>.</p>
-                </div>
-                <div class="help-section">
-                    <h3>✓ Marcar tareas como completadas</h3>
-                    <p>Pulsa el botón <strong>✓</strong> de una tarjeta para activar el modo completar. Luego haz click en los días asignados para marcarlos/desmarcarlos.</p>
-                </div>
-                <div class="help-section">
-                    <h3>📊 Ver información</h3>
-                    <p>Pulsa el botón <strong>📊</strong> de una tarjeta para ver información detallada de esa tarea.</p>
-                </div>
-                <div class="help-section">
-                    <h3>📊 Progreso general</h3>
-                    <p>Desde el menú <strong>"☰ Menú"</strong>, selecciona <strong>"Progreso general"</strong> para ver el progreso de todas las tareas.</p>
-                </div>
-                <div class="help-section">
-                    <h3>🎉 Festivos</h3>
-                    <p>Activa el modo festivo desde el menú. Haz click en cualquier día del calendario para marcarlo/desmarcarlo como festivo.</p>
-                </div>
-                <div class="help-section">
-                    <h3>📷 Exportar imagen</h3>
-                    <p>Guarda el calendario como imagen PNG.</p>
-                </div>
-                <div class="help-section">
-                    <h3>💾 Copia de seguridad</h3>
-                    <p>Exporta o importa todos tus datos en formato JSON.</p>
-                </div>
-                <div class="help-section">
-                    <h3>🌓 Tema</h3>
-                    <p>Pulsa el botón <strong>🌓</strong> en la barra inferior para alternar entre temas claro y oscuro.</p>
-                </div>
-                <div class="help-section">
-                    <h3>⌨️ Atajos de teclado</h3>
-                    <p><strong>Escape</strong>: cancela cualquier modo activo.</p>
-                </div>
+                <div class="help-section"><h3>☰ Panel de tareas</h3><p>Pulsa el botón <strong>☰</strong> en la esquina superior izquierda para mostrar u ocultar el panel lateral de tareas.</p></div>
+                <div class="help-section"><h3>🎨 Crear y pintar tareas</h3><p>Pulsa <strong>"+ Nueva"</strong> para crear una tarea con nombre, descripción, color y prioridad. Una vez creada, haz <strong>click en la tarjeta</strong> para activar el modo pintura y asignarla a los días del calendario.</p></div>
+                <div class="help-section"><h3>⚡ Cambiar prioridad rápidamente</h3><p>Haz <strong>click directamente sobre el indicador de prioridad</strong> en la tarjeta de la tarea para ciclar entre los tres niveles (Baja → Normal → Alta).</p></div>
+                <div class="help-section"><h3>⚡ Prioridades</h3><p>Cada tarea tiene una prioridad: <strong>Alta</strong>, <strong>Normal</strong> o <strong>Baja</strong>. Cuando un día tiene varias tareas, la tarea con <strong>mayor prioridad ocupa la franja izquierda</strong>.</p></div>
+                <div class="help-section"><h3>✓ Marcar tareas como completadas</h3><p>Pulsa el botón <strong>✓</strong> de una tarjeta para activar el modo completar. Luego haz click en los días asignados para marcarlos/desmarcarlos.</p></div>
+                <div class="help-section"><h3>📊 Ver información</h3><p>Pulsa el botón <strong>📊</strong> de una tarjeta para ver información detallada de esa tarea.</p></div>
+                <div class="help-section"><h3>📊 Progreso general</h3><p>Desde el menú <strong>"☰ Menú"</strong>, selecciona <strong>"Progreso general"</strong> para ver el progreso de todas las tareas.</p></div>
+                <div class="help-section"><h3>🎉 Festivos</h3><p>Activa el modo festivo desde el menú. Haz click en cualquier día del calendario para marcarlo/desmarcarlo como festivo.</p></div>
+                <div class="help-section"><h3>📷 Exportar imagen</h3><p>Guarda el calendario como imagen PNG.</p></div>
+                <div class="help-section"><h3>💾 Copia de seguridad</h3><p>Exporta o importa todos tus datos en formato JSON.</p></div>
+                <div class="help-section"><h3>🌓 Tema</h3><p>Pulsa el botón <strong>🌓</strong> en la barra inferior para alternar entre temas claro y oscuro.</p></div>
+                <div class="help-section"><h3>⌨️ Atajos de teclado</h3><p><strong>Escape</strong>: cancela cualquier modo activo.</p></div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL EXPORTAR IMAGEN (NUEVO) -->
+    <!-- MODAL EXPORTAR IMAGEN -->
     <div id="exportModal" class="modal">
-        <div class="modal-content modal-medium">
+        <div class="modal-content task-form-modal export-modal-wide">
             <div class="modal-header modal-header-styled">
                 <div class="modal-header-content">
                     <span class="modal-icon">📷</span>
@@ -373,21 +268,112 @@
                 <button class="close-btn" data-close="exportModal">&times;</button>
             </div>
             <div class="modal-body export-modal-body">
-                <div class="export-preview-container">
-                    <img id="exportPreviewImage" class="export-preview-image" alt="Vista previa del calendario">
-                    <div id="exportLoading" class="export-loading">⏳ Generando vista previa de alta resolución...</div>
-                </div>
-                <div class="export-info">
-                    <p class="export-info-text">Se generará una imagen PNG del calendario completo del año <strong id="exportYearInfo">2026</strong>.</p>
-                    <div class="export-folder-info" id="exportFolderInfo">
-                        <span class="folder-icon">📁</span>
-                        <span id="exportFolderPath">Carpeta no seleccionada</span>
+                <div class="export-layout">
+                    <div class="export-options-column">
+                        <div class="export-options">
+                            <div class="export-option-group">
+                                <label class="export-option-label">Tamaño</label>
+                                <div class="export-option-pills" id="exportSizePills">
+                                    <button class="export-pill" data-size="small">Pequeño</button>
+                                    <button class="export-pill active" data-size="medium">Mediano</button>
+                                    <button class="export-pill" data-size="large">Grande</button>
+                                </div>
+                            </div>
+                            <div class="export-option-group">
+                                <label class="export-option-label">Orientación</label>
+                                <div class="export-option-pills" id="exportOrientationPills">
+                                    <button class="export-pill active" data-orientation="horizontal">▭ Horizontal</button>
+                                    <button class="export-pill" data-orientation="vertical">▯ Vertical</button>
+                                </div>
+                            </div>
+                            <div class="export-option-group">
+                                <label class="export-option-label">Apariencia</label>
+                                <div class="export-option-pills" id="exportThemePills">
+                                    <button class="export-pill active" data-theme="auto">Auto</button>
+                                    <button class="export-pill" data-theme="light">Claro</button>
+                                    <button class="export-pill" data-theme="dark">Oscuro</button>
+                                    <button class="export-pill" data-theme="print">Imprimir</button>
+                                </div>
+                            </div>
+                            <div class="export-option-group">
+                                <label class="export-option-label">Título</label>
+                                <label class="export-checkbox">
+                                    <input type="checkbox" id="exportIncludeTitle" checked>
+                                    <span>Incluir título</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="exportCustomTitle" 
+                                    class="export-title-input"
+                                    placeholder="📅 Calendario 2026"
+                                    maxlength="50"
+                                >
+                                <div class="export-icon-selector">
+                                    <span class="export-icon-label">Icono:</span>
+                                    <div class="export-icon-list" id="exportIconList">
+                                        <button class="export-icon-btn" data-icon="📅" title="Calendario">📅</button>
+                                        <button class="export-icon-btn" data-icon="🗓" title="Calendario espiral">🗓</button>
+                                        <button class="export-icon-btn" data-icon="📆" title="Calendario desplegable">📆</button>
+                                        <button class="export-icon-btn" data-icon="🎯" title="Objetivo">🎯</button>
+                                        <button class="export-icon-btn" data-icon="⭐" title="Estrella">⭐</button>
+                                        <button class="export-icon-btn" data-icon="🏆" title="Trofeo">🏆</button>
+                                        <button class="export-icon-btn" data-icon="📊" title="Gráfico">📊</button>
+                                        <button class="export-icon-btn" data-icon="📈" title="Crecimiento">📈</button>
+                                        <button class="export-icon-btn" data-icon="✨" title="Brillos">✨</button>
+                                        <button class="export-icon-btn" data-icon="🎨" title="Arte">🎨</button>
+                                        <button class="export-icon-btn" data-icon="💼" title="Trabajo">💼</button>
+                                        <button class="export-icon-btn" data-icon="🏠" title="Casa">🏠</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="export-option-group">
+                                <label class="export-option-label">Leyenda</label>
+                                <label class="export-checkbox">
+                                    <input type="checkbox" id="exportIncludeLegend" checked>
+                                    <span>Incluir leyenda de tareas</span>
+                                </label>
+                            </div>
+                            <div class="export-option-group">
+                                <label class="export-option-label">Formato</label>
+                                <div class="export-option-pills" id="exportFormatPills">
+                                    <button class="export-pill active" data-format="png">PNG</button>
+                                    <button class="export-pill" data-format="jpeg">JPG</button>
+                                    <button class="export-pill" data-format="webp">WEBP</button>
+                                </div>
+                            </div>
+                            <div class="export-option-group">
+                                <label class="export-option-label">Carpeta de destino</label>
+                                <div class="export-folder-selection">
+                                    <div class="export-folder-info" id="exportFolderInfo">
+                                        <span class="folder-icon">📁</span>
+                                        <span id="exportFolderPath">No seleccionada</span>
+                                    </div>
+                                    <button id="exportChangeFolderBtn" class="btn btn-secondary btn-small">Cambiar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="export-preview-column">
+                        <div class="export-preview-container" id="exportPreviewContainer">
+                            <img id="exportPreviewImage" class="export-preview-image" alt="Vista previa">
+                            <div id="exportLoading" class="export-loading">⏳ Generando...</div>
+                        </div>
+                        <div class="export-preview-info">
+                            <div class="export-info-item">
+                                <span class="export-info-label">📐 Dimensiones</span>
+                                <span class="export-info-value" id="exportDimensions">2400 × 1800 px</span>
+                            </div>
+                            <div class="export-info-item">
+                                <span class="export-info-label">💾 Tamaño estimado</span>
+                                <span class="export-info-value" id="exportFileSize">~1.1 MB</span>
+                            </div>
+                        </div>
+                        <button id="exportSaveBtn" class="btn btn-primary btn-large export-save-btn" disabled>💾 Guardar imagen</button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer modal-footer-styled">
-                <button id="exportChangeFolderBtn" class="btn btn-secondary">Cambiar carpeta</button>
-                <button id="exportSaveBtn" class="btn btn-primary btn-large" disabled>💾 Guardar imagen</button>
+                <button class="btn btn-ghost" data-close="exportModal">Cancelar</button>
             </div>
         </div>
     </div>
