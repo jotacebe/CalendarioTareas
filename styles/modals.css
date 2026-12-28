@@ -644,8 +644,18 @@
     font-weight: 500;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   TÍTULO: Input + Selector de icono en la misma línea
+   ═══════════════════════════════════════════════════════════════ */
+
+.export-title-row {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+}
+
 .export-title-input {
-    width: 100%;
+    flex: 1;
     padding: 7px 10px;
     border: 1.5px solid var(--border);
     border-radius: 7px;
@@ -654,7 +664,8 @@
     color: var(--text);
     font-family: inherit;
     transition: all 0.2s;
-    margin-top: 2px;
+    height: 32px;
+    box-sizing: border-box;
 }
 
 .export-title-input:focus {
@@ -675,32 +686,106 @@
     background: var(--bg);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SELECTOR DE ICONOS (Desplegable compacto)
+   ═══════════════════════════════════════════════════════════════ */
+
 .export-icon-selector {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 4px;
+    position: relative;
 }
 
-.export-icon-label {
+.export-icon-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 10px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    width: 44px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.export-icon-trigger:hover:not(:disabled) {
+    border-color: var(--primary);
+}
+
+.export-icon-trigger.open {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+}
+
+.export-icon-trigger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.export-icon-trigger-current {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.export-icon-trigger-arrow {
+    font-size: 9px;
+    color: var(--text-light);
+    transition: transform 0.2s;
+}
+
+.export-icon-trigger.open .export-icon-trigger-arrow {
+    transform: rotate(180deg);
+}
+
+.export-icon-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    z-index: 10;
+    display: none;
+    animation: iconDropdownFade 0.15s ease-out;
+}
+
+.export-icon-dropdown.open {
+    display: block;
+}
+
+@keyframes iconDropdownFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.export-icon-dropdown-header {
     font-size: 10px;
     font-weight: 600;
     color: var(--text-light);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.5px;
+    padding: 2px 4px 6px 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
 }
 
 .export-icon-list {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
     gap: 4px;
-    flex-wrap: wrap;
 }
 
 .export-icon-btn {
-    width: 28px;
-    height: 28px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     border: 1.5px solid var(--border);
-    background: var(--card-bg);
+    background: var(--bg);
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
@@ -722,38 +807,28 @@
     border-color: var(--primary);
 }
 
-.export-folder-selection {
+/* ═══════════════════════════════════════════════════════════════
+   BOTONES DE ACCIÓN (Imprimir + Guardar)
+   ═══════════════════════════════════════════════════════════════ */
+
+.export-actions-row {
     display: flex;
-    align-items: center;
     gap: 8px;
+    margin-top: 4px;
 }
 
-.export-folder-info {
+.export-action-btn {
     flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-size: 11px;
-    color: var(--text-light);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
+    justify-content: center;
 }
 
-.export-folder-info .folder-icon {
-    font-size: 13px;
-    flex-shrink: 0;
+.export-action-btn.print-hidden {
+    display: none;
 }
 
-.export-folder-info span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
+/* ═══════════════════════════════════════════════════════════════
+   COLUMNA DERECHA: VISTA PREVIA
+   ═══════════════════════════════════════════════════════════════ */
 
 .export-preview-column {
     display: flex;
@@ -764,22 +839,17 @@
 .export-preview-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    background: var(--bg);
+    aspect-ratio: 4 / 3;
+    background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: aspect-ratio 0.3s ease;
-}
-
-.export-preview-container.vertical {
-    aspect-ratio: 10 / 16;
-    max-height: 380px;
-    margin: 0 auto;
-    width: auto;
+    transition: background 0.3s;
+    padding: 16px;
+    box-sizing: border-box;
 }
 
 .export-preview-image {
@@ -787,6 +857,8 @@
     max-height: 100%;
     object-fit: contain;
     display: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
 }
 
 .export-loading {
@@ -829,14 +901,11 @@
     font-family: 'Courier New', monospace;
 }
 
-.export-save-btn {
-    width: 100%;
-    justify-content: center;
-}
-
-#exportSaveBtn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.export-info-subvalue {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-top: 2px;
 }
 
 @media (max-width: 800px) {
@@ -845,5 +914,8 @@
     }
     .export-options-column {
         max-height: none;
+    }
+    .export-icon-list {
+        grid-template-columns: repeat(6, 1fr);
     }
 }

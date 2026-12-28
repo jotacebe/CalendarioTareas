@@ -289,8 +289,7 @@
                             <div class="export-option-group">
                                 <label class="export-option-label">Apariencia</label>
                                 <div class="export-option-pills" id="exportThemePills">
-                                    <button class="export-pill active" data-theme="auto">Auto</button>
-                                    <button class="export-pill" data-theme="light">Claro</button>
+                                    <button class="export-pill active" data-theme="light">Claro</button>
                                     <button class="export-pill" data-theme="dark">Oscuro</button>
                                     <button class="export-pill" data-theme="print">Imprimir</button>
                                 </div>
@@ -301,28 +300,40 @@
                                     <input type="checkbox" id="exportIncludeTitle" checked>
                                     <span>Incluir título</span>
                                 </label>
-                                <input 
-                                    type="text" 
-                                    id="exportCustomTitle" 
-                                    class="export-title-input"
-                                    placeholder="📅 Calendario 2026"
-                                    maxlength="50"
-                                >
+                                <div class="export-title-row">
+                                    <input 
+                                        type="text" 
+                                        id="exportCustomTitle" 
+                                        class="export-title-input"
+                                        placeholder="Calendario 2026"
+                                        maxlength="50"
+                                    >
+                                    <button type="button" class="export-icon-trigger" id="exportIconTrigger" title="Seleccionar icono">
+                                        <span class="export-icon-trigger-current" id="exportIconCurrent">✕</span>
+                                        <span class="export-icon-trigger-arrow">▾</span>
+                                    </button>
+                                </div>
                                 <div class="export-icon-selector">
-                                    <span class="export-icon-label">Icono:</span>
-                                    <div class="export-icon-list" id="exportIconList">
-                                        <button class="export-icon-btn" data-icon="📅" title="Calendario">📅</button>
-                                        <button class="export-icon-btn" data-icon="🗓" title="Calendario espiral">🗓</button>
-                                        <button class="export-icon-btn" data-icon="📆" title="Calendario desplegable">📆</button>
-                                        <button class="export-icon-btn" data-icon="🎯" title="Objetivo">🎯</button>
-                                        <button class="export-icon-btn" data-icon="⭐" title="Estrella">⭐</button>
-                                        <button class="export-icon-btn" data-icon="🏆" title="Trofeo">🏆</button>
-                                        <button class="export-icon-btn" data-icon="📊" title="Gráfico">📊</button>
-                                        <button class="export-icon-btn" data-icon="📈" title="Crecimiento">📈</button>
-                                        <button class="export-icon-btn" data-icon="✨" title="Brillos">✨</button>
-                                        <button class="export-icon-btn" data-icon="🎨" title="Arte">🎨</button>
-                                        <button class="export-icon-btn" data-icon="💼" title="Trabajo">💼</button>
-                                        <button class="export-icon-btn" data-icon="🏠" title="Casa">🏠</button>
+                                    <div class="export-icon-dropdown" id="exportIconDropdown">
+                                        <div class="export-icon-dropdown-header">Seleccionar icono</div>
+                                        <div class="export-icon-list" id="exportIconList">
+                                            <button class="export-icon-btn active" data-icon="" data-label="Sin icono" title="Sin icono">✕</button>
+                                            <button class="export-icon-btn" data-icon="📅" data-label="Calendario" title="Calendario">📅</button>
+                                            <button class="export-icon-btn" data-icon="🗓" data-label="Calendario espiral" title="Calendario espiral">🗓</button>
+                                            <button class="export-icon-btn" data-icon="📆" data-label="Calendario desplegable" title="Calendario desplegable">📆</button>
+                                            <button class="export-icon-btn" data-icon="🎯" data-label="Objetivo" title="Objetivo">🎯</button>
+                                            <button class="export-icon-btn" data-icon="⭐" data-label="Estrella" title="Estrella">⭐</button>
+                                            <button class="export-icon-btn" data-icon="🏆" data-label="Trofeo" title="Trofeo">🏆</button>
+                                            <button class="export-icon-btn" data-icon="📊" data-label="Gráfico" title="Gráfico">📊</button>
+                                            <button class="export-icon-btn" data-icon="📈" data-label="Crecimiento" title="Crecimiento">📈</button>
+                                            <button class="export-icon-btn" data-icon="✨" data-label="Brillos" title="Brillos">✨</button>
+                                            <button class="export-icon-btn" data-icon="🎨" data-label="Arte" title="Arte">🎨</button>
+                                            <button class="export-icon-btn" data-icon="💼" data-label="Trabajo" title="Trabajo">💼</button>
+                                            <button class="export-icon-btn" data-icon="🏠" data-label="Casa" title="Casa">🏠</button>
+                                            <button class="export-icon-btn" data-icon="🎓" data-label="Educación" title="Educación">🎓</button>
+                                            <button class="export-icon-btn" data-icon="💪" data-label="Fuerza" title="Fuerza">💪</button>
+                                            <button class="export-icon-btn" data-icon="🌟" data-label="Estrella brillante" title="Estrella brillante">🌟</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -341,15 +352,9 @@
                                     <button class="export-pill" data-format="webp">WEBP</button>
                                 </div>
                             </div>
-                            <div class="export-option-group">
-                                <label class="export-option-label">Carpeta de destino</label>
-                                <div class="export-folder-selection">
-                                    <div class="export-folder-info" id="exportFolderInfo">
-                                        <span class="folder-icon">📁</span>
-                                        <span id="exportFolderPath">No seleccionada</span>
-                                    </div>
-                                    <button id="exportChangeFolderBtn" class="btn btn-secondary btn-small">Cambiar</button>
-                                </div>
+                            <div class="export-actions-row">
+                                <button id="exportPrintBtn" class="btn btn-secondary btn-large export-action-btn">🖨 Imprimir</button>
+                                <button id="exportSaveBtn" class="btn btn-primary btn-large export-action-btn">💾 Guardar</button>
                             </div>
                         </div>
                     </div>
@@ -362,13 +367,13 @@
                             <div class="export-info-item">
                                 <span class="export-info-label">📐 Dimensiones</span>
                                 <span class="export-info-value" id="exportDimensions">2400 × 1800 px</span>
+                                <span class="export-info-value export-info-subvalue" id="exportDimensionsCm">63.5 × 47.6 cm</span>
                             </div>
                             <div class="export-info-item">
                                 <span class="export-info-label">💾 Tamaño estimado</span>
                                 <span class="export-info-value" id="exportFileSize">~1.1 MB</span>
                             </div>
                         </div>
-                        <button id="exportSaveBtn" class="btn btn-primary btn-large export-save-btn" disabled>💾 Guardar imagen</button>
                     </div>
                 </div>
             </div>
