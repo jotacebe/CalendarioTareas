@@ -115,19 +115,25 @@ export function importFromJson(app, file) {
             const data = JSON.parse(e.target.result);
             if (!data.tasks || !Array.isArray(data.tasks)) throw new Error('Formato de archivo inválido');
             if (!confirm('¿Importar datos? Esto reemplazará todas tus tareas, festivos y configuración actuales.')) return;
+            
             app.tasks = data.tasks;
             app.holidays = data.holidays || [];
             app.theme = data.theme || 'light';
-            app.saveToStorage('calendar_tasks', app.tasks);
-            app.saveToStorage('calendar_holidays', app.holidays);
-            app.saveToStorage('calendar_theme', app.theme);
+            
+            // Guardar directamente en localStorage
+            localStorage.setItem('calendar_tasks', JSON.stringify(app.tasks));
+            localStorage.setItem('calendar_holidays', JSON.stringify(app.holidays));
+            localStorage.setItem('calendar_theme', app.theme);
+            
             app.applyTheme();
             app.renderCalendar();
             app.renderTasksSidebar();
             app.updateStatusBar();
             app.closeModal('backupModal');
             showExportNotification('✓ Datos importados correctamente');
-        } catch (error) { alert('Error al importar: ' + error.message); }
+        } catch (error) { 
+            alert('Error al importar: ' + error.message); 
+        }
     };
     reader.readAsText(file);
 }

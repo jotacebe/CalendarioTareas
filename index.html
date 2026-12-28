@@ -212,24 +212,56 @@
         </div>
     </div>
 
+        <!-- MODAL COPIA DE SEGURIDAD -->
     <div id="backupModal" class="modal">
-        <div class="modal-content modal-small">
-            <div class="modal-header">
-                <h2>💾 Copia de Seguridad</h2>
+        <div class="modal-content task-form-modal backup-modal-wide">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">💾</span>
+                    <h2>Copia de Seguridad</h2>
+                </div>
                 <button class="close-btn" data-close="backupModal">&times;</button>
             </div>
-            <div class="modal-body">
-                <div class="backup-section">
-                    <h3>Exportar Datos</h3>
-                    <p>Descarga todas tus tareas, festivos y configuración en un archivo JSON.</p>
-                    <button id="exportJsonBtn" class="btn btn-primary">📥 Descargar JSON</button>
+            <div class="modal-body backup-modal-body">
+                <div class="backup-layout">
+                    
+                    <!-- COLUMNA IZQUIERDA: EXPORTAR -->
+                    <div class="backup-column">
+                        <div class="backup-column-header">EXPORTAR</div>
+                        <div id="exportJsonBtn" class="backup-section backup-clickable" role="button" tabindex="0" title="Exportar datos">
+                            <div class="backup-icon-wrapper">
+                                <svg class="backup-icon-svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                            </div>
+                            <h3>Exportar datos</h3>
+                            <p>Guarda todas tus tareas, festivos y preferencias en un archivo de copia de seguridad.</p>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: IMPORTAR -->
+                    <div class="backup-column">
+                        <div class="backup-column-header">IMPORTAR</div>
+                        <div id="importJsonBtn" class="backup-section backup-clickable" role="button" tabindex="0" title="Cargar datos">
+                            <div class="backup-icon-wrapper">
+                                <svg class="backup-icon-svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <h3>Importar datos</h3>
+                            <p>Restaura tus datos desde una copia de seguridad anterior. <strong class="backup-warning">Se sustituirán los datos actuales.</strong></p>
+                            <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+
                 </div>
-                <div class="backup-section">
-                    <h3>Importar Datos</h3>
-                    <p>Carga una copia de seguridad desde un archivo JSON. <strong>Esto reemplazará todos tus datos actuales.</strong></p>
-                    <input type="file" id="importJsonInput" accept=".json" style="display: none;">
-                    <button id="importJsonBtn" class="btn btn-secondary">📤 Cargar JSON</button>
-                </div>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="backupModal">Cerrar</button>
             </div>
         </div>
     </div>
