@@ -33,10 +33,10 @@ import { renderTasksSidebar } from './renderers/sidebar.js';
 import { renderCalendar } from './renderers/calendar.js';
 import { updateStatusBar } from './renderers/statusbar.js';
 import { showDayTasks, showTaskProgress, showAllProgress } from './renderers/modals.js';
+import { openTimelineModal } from './timeline.js';
 
 import {
-    openExportModal, // <-- CAMBIO 1: Añadido al import
-   // exportCalendarImage,
+    openExportModal,
     exportToJson,
     importFromJson,
     showExportNotification
@@ -100,8 +100,8 @@ export class CalendarApp {
     showTaskProgress(taskId) { showTaskProgress(this, taskId); }
     showAllProgress() { showAllProgress(this); }
     
-    openExportModal() { openExportModal(this); } // <-- CAMBIO 2: Wrapper añadido
-    exportCalendarImage() { exportCalendarImage(this); }
+    openExportModal() { openExportModal(this); }
+    exportCalendarImage() { /* exportCalendarImage(this); */ }
     exportToJsonData() { exportToJson(this); }
     importFromJsonData(file) { importFromJson(this, file); }
     showNotification(msg) { showExportNotification(msg); }
@@ -346,7 +346,10 @@ export class CalendarApp {
 
         const task = this.tasks.find(t => t.id === this.editingTaskId);
         if (!task) return;
-        task.name = name; task.description = description; task.color = color; task.priority = this.editSelectedPriority;
+        task.name = name; 
+        task.description = description; 
+        task.color = color; 
+        task.priority = this.editSelectedPriority;
         saveToStorage('calendar_tasks', this.tasks);
         this.closeModal('editTaskModal');
         this.renderTasksSidebar();
@@ -361,9 +364,10 @@ export class CalendarApp {
         switch (action) {
             case 'allprogress': this.showAllProgress(); break;
             case 'holiday': this.toggleHolidayMode(); break;
-            case 'export': this.openExportModal(); break; // <-- CAMBIO 3: Llama al nuevo modal
+            case 'export': this.openExportModal(); break;
             case 'backup': this.openModal('backupModal'); break;
             case 'help': this.openModal('helpModal'); break;
+            case 'timeline': openTimelineModal(this); break; // ✅ CORREGIDO
         }
     }
 

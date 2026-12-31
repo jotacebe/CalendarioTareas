@@ -123,7 +123,7 @@ export function importFromJson(app, file) {
             // Guardar directamente en localStorage
             localStorage.setItem('calendar_tasks', JSON.stringify(app.tasks));
             localStorage.setItem('calendar_holidays', JSON.stringify(app.holidays));
-            localStorage.setItem('calendar_theme', app.theme);
+            localStorage.setItem('calendar_theme', JSON.stringify(app.theme));
             
             app.applyTheme();
             app.renderCalendar();

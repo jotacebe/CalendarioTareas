@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/calendar.css">
     <link rel="stylesheet" href="styles/modals.css">
+    <link rel="stylesheet" href="styles/modals-task.css">
+    <link rel="stylesheet" href="styles/modals-backup.css">
+    <link rel="stylesheet" href="styles/modals-help.css">
+    <link rel="stylesheet" href="styles/modals-timeline.css">
+    <link rel="stylesheet" href="styles/modals-export.css">
     <link rel="stylesheet" href="styles/modals-day.css">
     <link rel="stylesheet" href="styles/modals-progress.css">
 </head>
@@ -28,6 +33,7 @@
                 <div class="menu-container" id="mainMenu">
                     <button id="menuToggleBtn" class="btn btn-secondary" title="Menú">☰ Menú</button>
                     <div class="menu-dropdown" id="menuDropdown">
+                        <button class="menu-item" data-action="timeline"><span class="menu-icon">📆</span><span class="menu-text">Línea de tiempo</span></button>
                         <button class="menu-item" data-action="allprogress"><span class="menu-icon">📊</span><span class="menu-text">Progreso general</span></button>
                         <button class="menu-item" data-action="holiday"><span class="menu-icon">🎉</span><span class="menu-text">Festivos</span></button>
                         <button class="menu-item" data-action="export"><span class="menu-icon">📷</span><span class="menu-text">Exportar imagen</span></button>
@@ -60,6 +66,7 @@
         </div>
     </div>
 
+    <!-- MODAL CREAR TAREA -->
     <div id="taskModal" class="modal">
         <div class="modal-content task-form-modal">
             <div class="modal-header modal-header-styled">
@@ -125,6 +132,7 @@
         </div>
     </div>
 
+    <!-- MODAL EDITAR TAREA -->
     <div id="editTaskModal" class="modal">
         <div class="modal-content task-form-modal">
             <div class="modal-header modal-header-styled">
@@ -190,6 +198,7 @@
         </div>
     </div>
 
+    <!-- MODAL TAREAS DEL DÍA -->
     <div id="dayTasksModal" class="modal">
         <div class="modal-content task-form-modal">
             <div class="modal-header modal-header-styled">
@@ -201,6 +210,7 @@
         </div>
     </div>
 
+    <!-- MODAL PROGRESO -->
     <div id="progressModal" class="modal">
         <div class="modal-content task-form-modal modal-large">
             <div class="modal-header modal-header-styled">
@@ -212,7 +222,7 @@
         </div>
     </div>
 
-        <!-- MODAL COPIA DE SEGURIDAD -->
+    <!-- MODAL COPIA DE SEGURIDAD -->
     <div id="backupModal" class="modal">
         <div class="modal-content task-form-modal backup-modal-wide">
             <div class="modal-header modal-header-styled">
@@ -224,8 +234,6 @@
             </div>
             <div class="modal-body backup-modal-body">
                 <div class="backup-layout">
-                    
-                    <!-- COLUMNA IZQUIERDA: EXPORTAR -->
                     <div class="backup-column">
                         <div class="backup-column-header">EXPORTAR</div>
                         <div id="exportJsonBtn" class="backup-section backup-clickable" role="button" tabindex="0" title="Exportar datos">
@@ -240,8 +248,6 @@
                             <p>Guarda todas tus tareas, festivos y preferencias en un archivo de copia de seguridad.</p>
                         </div>
                     </div>
-
-                    <!-- COLUMNA DERECHA: IMPORTAR -->
                     <div class="backup-column">
                         <div class="backup-column-header">IMPORTAR</div>
                         <div id="importJsonBtn" class="backup-section backup-clickable" role="button" tabindex="0" title="Cargar datos">
@@ -257,7 +263,6 @@
                             <input type="file" id="importJsonInput" accept=".json" style="display: none;">
                         </div>
                     </div>
-
                 </div>
             </div>
             <div class="modal-footer modal-footer-styled">
@@ -266,25 +271,195 @@
         </div>
     </div>
 
+        <!-- MODAL AYUDA -->
     <div id="helpModal" class="modal">
-        <div class="modal-content modal-large">
-            <div class="modal-header">
-                <h2>❓ Ayuda</h2>
+        <div class="modal-content task-form-modal modal-large help-modal">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">❓</span>
+                    <h2>Ayuda</h2>
+                </div>
                 <button class="close-btn" data-close="helpModal">&times;</button>
             </div>
-            <div class="modal-body">
-                <div class="help-section"><h3>☰ Panel de tareas</h3><p>Pulsa el botón <strong>☰</strong> en la esquina superior izquierda para mostrar u ocultar el panel lateral de tareas.</p></div>
-                <div class="help-section"><h3>🎨 Crear y pintar tareas</h3><p>Pulsa <strong>"+ Nueva"</strong> para crear una tarea con nombre, descripción, color y prioridad. Una vez creada, haz <strong>click en la tarjeta</strong> para activar el modo pintura y asignarla a los días del calendario.</p></div>
-                <div class="help-section"><h3>⚡ Cambiar prioridad rápidamente</h3><p>Haz <strong>click directamente sobre el indicador de prioridad</strong> en la tarjeta de la tarea para ciclar entre los tres niveles (Baja → Normal → Alta).</p></div>
-                <div class="help-section"><h3>⚡ Prioridades</h3><p>Cada tarea tiene una prioridad: <strong>Alta</strong>, <strong>Normal</strong> o <strong>Baja</strong>. Cuando un día tiene varias tareas, la tarea con <strong>mayor prioridad ocupa la franja izquierda</strong>.</p></div>
-                <div class="help-section"><h3>✓ Marcar tareas como completadas</h3><p>Pulsa el botón <strong>✓</strong> de una tarjeta para activar el modo completar. Luego haz click en los días asignados para marcarlos/desmarcarlos.</p></div>
-                <div class="help-section"><h3>📊 Ver información</h3><p>Pulsa el botón <strong>📊</strong> de una tarjeta para ver información detallada de esa tarea.</p></div>
-                <div class="help-section"><h3>📊 Progreso general</h3><p>Desde el menú <strong>"☰ Menú"</strong>, selecciona <strong>"Progreso general"</strong> para ver el progreso de todas las tareas.</p></div>
-                <div class="help-section"><h3>🎉 Festivos</h3><p>Activa el modo festivo desde el menú. Haz click en cualquier día del calendario para marcarlo/desmarcarlo como festivo.</p></div>
-                <div class="help-section"><h3>📷 Exportar imagen</h3><p>Guarda el calendario como imagen PNG.</p></div>
-                <div class="help-section"><h3>💾 Copia de seguridad</h3><p>Exporta o importa todos tus datos en formato JSON.</p></div>
-                <div class="help-section"><h3>🌓 Tema</h3><p>Pulsa el botón <strong>🌓</strong> en la barra inferior para alternar entre temas claro y oscuro.</p></div>
-                <div class="help-section"><h3>⌨️ Atajos de teclado</h3><p><strong>Escape</strong>: cancela cualquier modo activo.</p></div>
+            <div class="modal-body help-modal-body">
+                <nav class="help-index">
+                    <div class="help-index-title">Contenido</div>
+                    <div class="help-index-links">
+                        <a href="#help-primeros" class="help-index-link">Primeros pasos</a>
+                        <a href="#help-gestion" class="help-index-link">Gestión de tareas</a>
+                        <a href="#help-seguimiento" class="help-index-link">Seguimiento</a>
+                        <a href="#help-timeline" class="help-index-link">Línea de tiempo</a>
+                        <a href="#help-calendario" class="help-index-link">Calendario</a>
+                        <a href="#help-otras" class="help-index-link">Otras funciones</a>
+                        <a href="#help-consejos" class="help-index-link">Consejos de uso</a>
+                    </div>
+                </nav>
+                <section id="help-primeros" class="help-major-section">
+                    <h2 class="help-major-title">🚀 Primeros pasos</h2>
+                    <div class="help-item">
+                        <h3>Panel de tareas</h3>
+                        <p>El panel lateral izquierdo es tu centro de control. Desde aquí crearás, editarás y gestionarás todas tus tareas.</p>
+                        <p class="help-tip">Pulsa el botón <strong>☰</strong> de la esquina superior izquierda para mostrarlo u ocultarlo según necesites más espacio para el calendario.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Crear una tarea</h3>
+                        <p>Pulsa el botón <strong>"+ Nueva"</strong> en el panel de tareas. Se abrirá un formulario donde podrás definir:</p>
+                        <ul class="help-list">
+                            <li><strong>Nombre:</strong> un identificador corto (máx. 25 caracteres).</li>
+                            <li><strong>Descripción:</strong> detalles opcionales sobre la tarea.</li>
+                            <li><strong>Color:</strong> elige entre 12 colores predefinidos o uno personalizado.</li>
+                            <li><strong>Prioridad:</strong> Baja, Normal o Alta.</li>
+                        </ul>
+                    </div>
+                    <div class="help-item">
+                        <h3>Asignar tareas al calendario</h3>
+                        <p>Una vez creada la tarea, haz <strong>click sobre su tarjeta</strong> en el panel lateral. La tarjeta se resaltará indicando que estás en <strong>modo pintura</strong>.</p>
+                        <p class="help-tip">Ahora haz click en cualquier día del calendario para asignarle esa tarea. Pulsa <strong>Esc</strong> o vuelve a hacer click en la tarjeta para salir del modo pintura.</p>
+                    </div>
+                </section>
+                <section id="help-gestion" class="help-major-section">
+                    <h2 class="help-major-title">🎯 Gestión de tareas</h2>
+                    <div class="help-item">
+                        <h3>Prioridades de las tareas</h3>
+                        <p>Cada tarea tiene un nivel de prioridad que determina su importancia y el orden en que se muestra cuando varias tareas coinciden en un mismo día.</p>
+                        <div class="help-priority-example">
+                            <div class="help-priority-chip baja"><span class="help-priority-dot"></span><span>Baja</span></div>
+                            <div class="help-priority-chip normal"><span class="help-priority-dot"></span><span>Normal</span></div>
+                            <div class="help-priority-chip alta"><span class="help-priority-dot"></span><span>Alta</span></div>
+                        </div>
+                        <p class="help-tip"><strong>Cambio rápido:</strong> haz click directamente sobre el indicador de prioridad en la tarjeta para ciclar entre los tres niveles (Baja → Normal → Alta).</p>
+                        <p class="help-tip"><strong>Orden visual:</strong> cuando un día tiene varias tareas, la de mayor prioridad ocupa la franja izquierda del día.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Marcar tareas como completadas</h3>
+                        <p>Pulsa el botón <strong>✓</strong> de una tarjeta para activar el <strong>modo completar</strong>. A continuación, haz click en los días asignados para marcarlos o desmarcarlos como completados.</p>
+                        <p>Los días verán aparecer un pequeño indicador visual mostrando el progreso de completado de todas sus tareas.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Ver información detallada</h3>
+                        <p>Pulsa el botón <strong>📊</strong> de una tarjeta para abrir una ventana con estadísticas completas de esa tarea: días asignados, completados, caducados y porcentaje de progreso.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Editar o eliminar tareas</h3>
+                        <p>Usa el botón <strong>✏️</strong> para modificar cualquier propiedad de una tarea existente, o el botón <strong>🗑</strong> para eliminarla definitivamente del calendario.</p>
+                    </div>
+                </section>
+                <section id="help-seguimiento" class="help-major-section">
+                    <h2 class="help-major-title">📈 Seguimiento</h2>
+                    <div class="help-item">
+                        <h3>Progreso general</h3>
+                        <p>Desde el menú <strong>"☰ Menú"</strong>, selecciona <strong>"Progreso general"</strong> para ver un resumen de todas tus tareas con sus estadísticas globales.</p>
+                        <p>Esta vista te permite detectar rápidamente tareas pendientes, caducadas o aquellas que requieren más atención.</p>
+                    </div>
+                </section>
+                <section id="help-timeline" class="help-major-section">
+                    <h2 class="help-major-title">📆 Línea de tiempo</h2>
+                    <div class="help-item">
+                        <h3>¿Qué es la línea de tiempo?</h3>
+                        <p>Es una vista tipo diagrama de Gantt que muestra todas tus tareas distribuidas a lo largo del tiempo. Cada tarea aparece como una fila con una barra de color que representa los días en que está asignada.</p>
+                        <p class="help-tip"><strong>Utilidad principal:</strong> visualizar de un vistazo la duración de cada tarea, detectar solapamientos entre tareas y comprobar la distribución de tu carga de trabajo en el periodo seleccionado.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Cómo acceder</h3>
+                        <p>Pulsa <strong>"☰ Menú"</strong> en la esquina superior derecha y selecciona <strong>"📆 Línea de tiempo"</strong>. Se abrirá un modal con la vista completa.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Selector de rango</h3>
+                        <p>En la parte superior encontrarás botones para elegir el periodo a visualizar:</p>
+                        <ul class="help-list">
+                            <li><strong>Semana:</strong> 7 días (de lunes a domingo).</li>
+                            <li><strong>Mes:</strong> todos los días del mes actual.</li>
+                            <li><strong>Año:</strong> los 12 meses del año.</li>
+                            <li><strong>Personalizado:</strong> elige fechas de inicio y fin con los selectores "Desde" y "Hasta".</li>
+                        </ul>
+                        <p>La granularidad se ajusta automáticamente: días para periodos cortos, semanas para periodos medios y meses para periodos largos.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Navegación temporal</h3>
+                        <p>Cuando seleccionas Semana, Mes o Año, aparecen los controles de navegación:</p>
+                        <ul class="help-list">
+                            <li><strong>‹ (anterior):</strong> retrocede un periodo (una semana, un mes o un año según el rango elegido).</li>
+                            <li><strong>› (siguiente):</strong> avanza un periodo.</li>
+                            <li><strong>Hoy:</strong> vuelve inmediatamente al periodo que contiene la fecha actual.</li>
+                        </ul>
+                        <p class="help-tip">El display central muestra el rango actual formateado (ej: "28 Dic - 3 Ene 2026", "enero 2026" o "2026").</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Ordenación y filtros</h3>
+                        <p>Justo encima del grid tienes un selector <strong>"Ordenar por"</strong> con 4 opciones:</p>
+                        <ul class="help-list">
+                            <li><strong>Orden de la lista:</strong> mantiene el orden en que aparecen en el panel lateral.</li>
+                            <li><strong>Prioridad:</strong> de mayor a menor (Alta → Normal → Baja).</li>
+                            <li><strong>Fecha de inicio:</strong> de la tarea con primera fecha más antigua a la más reciente.</li>
+                            <li><strong>Nombre (A-Z):</strong> orden alfabético.</li>
+                        </ul>
+                        <p>A la derecha hay un checkbox <strong>"Ocultar tareas vacías"</strong> que elimina del listado las tareas que no tienen ningún día asignado en el rango actual.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Interacciones con las tareas</h3>
+                        <p>El grid ofrece tres formas de interactuar con cada tarea:</p>
+                        <ul class="help-list">
+                            <li><strong>📋 Click en el nombre:</strong> muestra en el panel inferior la información detallada de la tarea: color, nombre, prioridad, días totales, completados, caducados, activos y una barra de progreso con porcentaje.</li>
+                            <li><strong>📊 Click en la barra de color:</strong> cierra la línea de tiempo y abre el modal de progreso de esa tarea. Al cerrar el modal de progreso, vuelves automáticamente a la línea de tiempo.</li>
+                            <li><strong>🔍 Hover sobre la barra:</strong> aparece un tooltip flotante con el nombre, rango de fechas, desglose de días y porcentaje de completado.</li>
+                        </ul>
+                        <p class="help-tip">Haz click fuera del panel de información (o cambia de rango) para ocultarlo y volver al estado inicial.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Indicador del día actual</h3>
+                        <p>La columna que contiene la fecha actual se destaca con un <strong>borde del color de la aplicación</strong> en sus bordes exteriores (superior en la cabecera, laterales en las celdas e inferior en la última fila), formando un rectángulo continuo que te permite ubicarte rápidamente en el tiempo.</p>
+                    </div>
+                </section>
+                <section id="help-calendario" class="help-major-section">
+                    <h2 class="help-major-title">📅 Calendario</h2>
+                    <div class="help-item">
+                        <h3>Navegación por años</h3>
+                        <p>Usa los botones <strong>‹</strong> y <strong>›</strong> situados en la parte superior central para moverte entre años. El año actual se muestra entre ambos botones.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Festivos</h3>
+                        <p>Activa el modo festivo desde el menú <strong>"☰ Menú" → "Festivos"</strong>. A continuación, haz click en cualquier día del calendario para marcarlo o desmarcarlo como festivo.</p>
+                        <p>Los días festivos se muestran con el número en rojo para identificarlos fácilmente.</p>
+                    </div>
+                </section>
+                <section id="help-otras" class="help-major-section">
+                    <h2 class="help-major-title">⚙️ Otras funciones</h2>
+                    <div class="help-item">
+                        <h3>Exportar el calendario como imagen</h3>
+                        <p>Desde el menú, selecciona <strong>"Exportar imagen"</strong> para guardar el calendario como PNG, JPG o WEBP. Podrás personalizar:</p>
+                        <ul class="help-list">
+                            <li>Tamaño (pequeño, mediano, grande o tamaños de papel A5/A4/A3).</li>
+                            <li>Orientación (horizontal o vertical).</li>
+                            <li>Apariencia (claro, oscuro o modo impresión).</li>
+                            <li>Título personalizado con icono opcional.</li>
+                            <li>Inclusión o no de la leyenda de tareas.</li>
+                        </ul>
+                        <p class="help-tip">En modo impresión, el botón "Imprimir" te permite enviar el calendario directamente a la impresora sin guardar el archivo.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Copias de seguridad</h3>
+                        <p>Desde el menú, selecciona <strong>"Copia de seguridad"</strong> para exportar o importar todos tus datos (tareas, festivos y configuración) en formato JSON.</p>
+                        <p class="help-tip">Se recomienda realizar copias de seguridad periódicamente, especialmente antes de importar datos nuevos, ya que esto reemplazará toda la información actual.</p>
+                    </div>
+                    <div class="help-item">
+                        <h3>Cambiar el tema</h3>
+                        <p>Pulsa el botón <strong>🌓</strong> situado en la barra inferior para alternar entre el tema <strong>claro</strong> y el tema <strong>oscuro</strong>. Tu preferencia se guarda automáticamente.</p>
+                    </div>
+                </section>
+                <section id="help-consejos" class="help-major-section">
+                    <h2 class="help-major-title">💡 Consejos de uso</h2>
+                    <div class="help-tips">
+                        <div class="help-tip-item"><span class="help-tip-icon">🎨</span><p>Utiliza <strong>colores distintos</strong> para identificar rápidamente diferentes tipos de tareas (trabajo, personal, salud, estudio...).</p></div>
+                        <div class="help-tip-item"><span class="help-tip-icon">🎯</span><p>Aprovecha las <strong>prioridades</strong> para organizar los días con varias tareas: las importantes ocuparán la franja izquierda y serán más visibles.</p></div>
+                        <div class="help-tip-item"><span class="help-tip-icon">📆</span><p>Usa la <strong>línea de tiempo</strong> para detectar solapamientos entre tareas y planificar periodos de carga intensa con antelación.</p></div>
+                        <div class="help-tip-item"><span class="help-tip-icon">📊</span><p>Consulta el <strong>progreso general</strong> de vez en cuando para detectar tareas pendientes o caducadas que requieren tu atención.</p></div>
+                        <div class="help-tip-item"><span class="help-tip-icon">💾</span><p>Realiza <strong>copias de seguridad</strong> periódicamente. Un archivo JSON ocupa muy poco espacio y te salvará si cambias de dispositivo.</p></div>
+                        <div class="help-tip-item"><span class="help-tip-icon">⌨️</span><p>Pulsa <strong>Escape</strong> en cualquier momento para cancelar el modo activo (pintura, completar o festivos).</p></div>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="helpModal">Cerrar</button>
             </div>
         </div>
     </div>
@@ -333,13 +508,7 @@
                                     <span>Incluir título</span>
                                 </label>
                                 <div class="export-title-row">
-                                    <input 
-                                        type="text" 
-                                        id="exportCustomTitle" 
-                                        class="export-title-input"
-                                        placeholder="Calendario 2026"
-                                        maxlength="50"
-                                    >
+                                    <input type="text" id="exportCustomTitle" class="export-title-input" placeholder="Calendario 2026" maxlength="50">
                                     <button type="button" class="export-icon-trigger" id="exportIconTrigger" title="Seleccionar icono">
                                         <span class="export-icon-trigger-current" id="exportIconCurrent">✕</span>
                                         <span class="export-icon-trigger-arrow">▾</span>
@@ -414,6 +583,94 @@
             </div>
         </div>
     </div>
+
+    <!-- MODAL LÍNEA DE TIEMPO -->
+    <div id="timelineModal" class="modal">
+        <div class="modal-content task-form-modal timeline-modal">
+            <div class="modal-header modal-header-styled">
+                <div class="modal-header-content">
+                    <span class="modal-icon">📆</span>
+                    <h2>Línea de tiempo</h2>
+                </div>
+                <button class="close-btn" data-close="timelineModal">&times;</button>
+            </div>
+            <div class="modal-body timeline-modal-body">
+                
+                <!-- BARRA DE CONTROLES SUPERIOR -->
+                <div class="timeline-controls">
+                    <div class="timeline-control-group">
+                        <label class="timeline-control-label">Rango</label>
+                        <div class="timeline-pills" id="timelineRangePills">
+                            <button class="timeline-pill" data-range="week">Semana</button>
+                            <button class="timeline-pill" data-range="month">Mes</button>
+                            <button class="timeline-pill" data-range="year">Año</button>
+                            <button class="timeline-pill" data-range="custom">Personalizado</button>
+                        </div>
+                    </div>
+                    
+                    <!-- NAVEGACIÓN TEMPORAL -->
+                    <div class="timeline-control-group timeline-nav-group" id="timelineNavGroup">
+                        <label class="timeline-control-label">Navegación</label>
+                        <div class="timeline-nav-row">
+                            <button class="timeline-nav-btn" id="timelinePrevBtn" title="Periodo anterior">‹</button>
+                            <div class="timeline-nav-display" id="timelineNavDisplay">—</div>
+                            <button class="timeline-nav-btn" id="timelineNextBtn" title="Periodo siguiente">›</button>
+                            <button class="timeline-nav-btn timeline-today-btn" id="timelineTodayBtn" title="Ir a hoy">Hoy</button>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-control-group" id="timelineCustomRange" style="display: none;">
+                        <label class="timeline-control-label">Desde</label>
+                        <input type="date" id="timelineDateFrom" class="timeline-date-input">
+                        <label class="timeline-control-label">Hasta</label>
+                        <input type="date" id="timelineDateTo" class="timeline-date-input">
+                    </div>
+                    
+                    <div class="timeline-control-group timeline-filter-group">
+                        <label class="timeline-checkbox-label">
+                            <input type="checkbox" id="timelineHideEmpty">
+                            <span>Ocultar tareas vacías</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- BARRA DE ORDENACIÓN -->
+                <div class="timeline-sort-bar">
+                    <div class="timeline-control-group timeline-sort-group">
+                        <label class="timeline-control-label">Ordenar por</label>
+                        <select id="timelineSort" class="timeline-sort-select">
+                            <option value="default">Orden de la lista</option>
+                            <option value="priority">Prioridad</option>
+                            <option value="startDate">Fecha de inicio</option>
+                            <option value="name">Nombre (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ÁREA DEL TIMELINE -->
+                <div class="timeline-container" id="timelineContainer"></div>
+
+                                <!-- LEYENDA DE INTERACCIONES -->
+                <div class="timeline-interactions-legend">
+                    Pulsa sobre el nombre para poder ver información sobre la tarea y sobre la barra para abrir su ventana de progreso.
+                </div>
+
+                <!-- PANEL DE INFORMACIÓN DE TAREA (siempre visible) -->
+                <div class="timeline-task-info" id="timelineTaskInfo">
+                    <div class="timeline-task-info-compact" id="taskInfoContent">
+                        <span class="task-info-placeholder">Selecciona una tarea para ver su información</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer modal-footer-styled">
+                <button class="btn btn-ghost" data-close="timelineModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip flotante del timeline -->
+    <div id="timelineTooltip" class="timeline-tooltip" style="display: none;"></div>
 
     <script type="module" src="js/main.js"></script>
 </body>
